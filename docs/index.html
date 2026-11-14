@@ -2,6 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google Analytics: Foresight research-site traffic -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CB9M8TYM00"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-CB9M8TYM00', {
+  allow_google_signals: false,
+  allow_ad_personalization_signals: false
+});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foresight: Planning Future Perception in Streaming VLMs without Retraining</title>
 <meta name="description" content="Foresight: a training-free streaming video LLM (streaming VLM) for proactive, real-time video understanding. Two Siamese copies of one frozen VLM share a KV cache; one watches the stream while the other plans ahead (when to check, what to look for, how many FPS). Best on OmniPro Online, StreamingBench and OVO-Bench forward active responding.">

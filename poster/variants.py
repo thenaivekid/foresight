@@ -195,6 +195,41 @@ V["E"] = page(f'''
   </div>
 </section>''').replace("</style>", CARD_CSS + "</style>")
 
+# ---------------- F: one shared 2-column grid, numbered reading order ----------------
+L, Rw = 477, 318
+F_CSS = """
+.step{display:inline-grid;place-items:center;flex:0 0 13mm;width:13mm;height:13mm;border-radius:50%%;background:var(--g);color:#fff;font-size:8mm;font-weight:800}
+h2.st::before{display:none}
+.qfull{font-size:15.5mm;font-weight:700;font-style:italic;line-height:1.18;color:var(--gd);padding:1mm 0 1mm 7mm;border-left:2.8mm solid var(--g);margin:1mm 0 2mm}
+.gridrow{display:flex;gap:10mm}
+.gl{flex:0 0 %dmm;min-width:0;display:flex;flex-direction:column;gap:5mm}
+.gr{flex:0 0 %dmm;min-width:0;display:flex;flex-direction:column;gap:5mm}
+.gr h3,.gl h3{margin-bottom:1.5mm}
+""" % (L, Rw)
+def h2n(n, t): return f'<h2 class="st"><span class="step">{n}</span>{t}</h2>'
+QF = QTEXT.replace('class="q"', 'class="qfull"')
+V["F"] = page(f'''
+<section>
+  {h2n(1, "Introduction")}
+  {QF}
+  <div class="gridrow">
+    <div class="gl">{CARDS}</div>
+    <div class="gr" style="justify-content:space-between">{TEASER}<div class="insight">{INSIGHTS}</div></div>
+  </div>
+</section>
+<div class="gridrow">
+  <section class="gl">{h2n(2, "Foresight")}{ARCH}{STREAM}</section>
+  <section class="gr">{h2n(3, "Results")}
+    {fig("chart_omnipro", OMNI_T)}
+    {fig("chart_sb_zoom", "StreamingBench")}
+    {fig("chart_ovo_zoom", "OVO-Bench")}
+  </section>
+</div>
+<div class="gridrow">
+  <section class="gl">{h2n(4, "Ablation")}<div class="pair">{fig("chart_abl_compute_w")}{fig("chart_abl_f1_zoom")}</div>{CAP_ABL}</section>
+  <section class="gr">{h2n(5, "Conclusion")}{CONCL_BOXES}{QR}</section>
+</div>''').replace("</style>", CARD_CSS + F_CSS + "</style>")
+
 if len(sys.argv) == 3 and sys.argv[1] == "--final":
     open(os.path.join(H, "poster.html"), "w").write(V[sys.argv[2]])
     print("poster.html <-", sys.argv[2]); sys.exit()

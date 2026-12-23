@@ -222,3 +222,71 @@ for nm, h in (("short", 6.0),):
             ("Qwen3-VL-8B (backbone)", 45.86), ("TimeChat-Online", 45.60), ("Dispider", 41.78)],
             "+16.43", "Overall accuracy (%)")
 print("variants2 ok")
+
+
+# ================= zoomed charts (axis starts above 0, with a break mark) =================
+def axis_break(ax, at_x=None, at_y=None):
+    """Draw a // break marker on the axis where it does not start at zero."""
+    kw = dict(transform=ax.transAxes, color="#1d1d1f", clip_on=False, lw=1.8)
+    d = 0.012
+    if at_x is not None:   # break on the x axis near its left end
+        for dx in (0.0, 0.016):
+            ax.plot([0.018 + dx - d, 0.018 + dx + d], [-0.03, 0.03], **kw)
+    if at_y is not None:   # break on the y axis near its bottom
+        for dy in (0.0, 0.022):
+            ax.plot([-0.03, 0.03], [0.03 + dy - d, 0.03 + dy + d], **kw)
+
+
+def overall_zoom(name, rows, gain, figsize, x0=40, x1=74):
+    rows = sorted(rows, key=lambda r: -r[1])
+    fig, ax = plt.subplots(figsize=figsize)
+    ys = np.arange(len(rows))
+    for y, (n, v) in zip(ys, rows):
+        f = n == "Foresight"; bk = "backbone" in n
+        ax.barh(y, v - x0, left=x0, color=COLORS[n], height=0.74)
+        ax.text(v + 0.35, y, f"{v:.2f}", va="center", fontsize=19,
+                fontweight="bold" if (f or bk) else "normal", color=GREEN if f else "#333")
+    ax.set_yticks(ys, [n for n, _ in rows])
+    for t in ax.get_yticklabels():
+        if t.get_text() == "Foresight": t.set_fontweight("bold"); t.set_color(GREEN)
+        if "backbone" in t.get_text(): t.set_fontweight("bold")
+    yb = [y for y, (n, _) in zip(ys, rows) if "backbone" in n][0]
+    yf = [y for y, (n, _) in zip(ys, rows) if n == "Foresight"][0]
+    xa = x1 - 3.2
+    ax.annotate("", xy=(xa, yf), xytext=(xa, yb), arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=2.6, mutation_scale=24))
+    ax.plot([xa - 1.0, xa], [yb, yb], color=GREEN, lw=2.6); ax.plot([xa - 1.0, xa], [yf, yf], color=GREEN, lw=2.6)
+    ax.text(xa + 0.6, (yb + yf) / 2, gain, color=GREEN, fontsize=24, fontweight="bold", va="center", ha="left", rotation=90)
+    ax.invert_yaxis()
+    ax.set_xlim(x0, x1); ax.set_xticks(list(range(x0, x1 - 3, 10)))
+    ax.set_xlabel(f"Overall accuracy (%), axis starts at {x0}", fontsize=17)
+    ax.tick_params(axis="y", length=0, labelsize=18); ax.tick_params(axis="x", labelsize=17)
+    ax.spines["left"].set_visible(False)
+    ax.grid(axis="x", color="#e5e7eb"); ax.set_axisbelow(True)
+    axis_break(ax, at_x=True)
+    save(fig, name)
+
+
+SB_ROWS = [("Foresight", 64.77), ("MiniCPM-o 4.5", 62.70), ("StreamForest", 60.80),
+           ("Qwen3-VL-8B (backbone)", 58.41), ("TimeChat-Online", 58.11), ("StreamAgent", 57.02),
+           ("StreamBridge", 55.39), ("Dispider", 53.12)]
+OVO_ROWS = [("StreamBridge", 62.57), ("Foresight", 62.29), ("MiniCPM-o 4.5", 59.70),
+            ("StreamForest", 55.57), ("StreamAgent", 49.40), ("QueryStream", 47.51),
+            ("Qwen3-VL-8B (backbone)", 45.86), ("TimeChat-Online", 45.60), ("Dispider", 41.78)]
+overall_zoom("chart_sb_zoom", SB_ROWS, "+6.36", (11.2, 4.05))
+overall_zoom("chart_ovo_zoom", OVO_ROWS, "+16.43", (11.2, 4.45))
+
+
+def abl_f1_zoom(name, figsize, y0=20):
+    fig, ax = plt.subplots(figsize=figsize)
+    lab = ["Fixed\nschedule", "Foresight"]
+    b = ax.bar(lab, [24.63 - y0, 27.14 - y0], bottom=y0, color=[GREY, GREEN], width=0.6)
+    ax.bar_label(b, labels=["24.63", "27.14"], fontsize=22, fontweight="bold", padding=3)
+    ax.set_ylim(y0, 28.6); ax.set_ylabel(f"Joint F1 (%), axis starts at {y0}", fontsize=17)
+    ax.tick_params(axis="x", labelsize=20, length=0); ax.tick_params(axis="y", labelsize=18)
+    axis_break(ax, at_y=True)
+    save(fig, name)
+
+
+abl_compute("chart_abl_compute_w", (5.4, 4.0))
+abl_f1_zoom("chart_abl_f1_zoom", (5.4, 4.0))
+print("zoom ok")

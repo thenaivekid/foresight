@@ -2,3 +2,4 @@ node_modules/
 poster.html
 variants/
 __pycache__/
+.venv/

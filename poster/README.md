@@ -13,6 +13,7 @@
 pip install -r requirements.txt      # matplotlib, numpy, pillow, segno
 npm install                          # puppeteer-core (uses your local Chrome)
 python make_teaser_poster.py         # fig/teaser_poster.{svg,png}
+python vivid_archi.py                # stronger colours for the architecture figure
 python make_charts.py                # fig/chart_*.svg (all numbers from the paper)
 python tune_heights.py               # match the three Results charts' heights
 python build.py && node render.js    # poster.html -> foresight_poster_A0.pdf + preview.png
@@ -23,8 +24,9 @@ Set `CHROME=/path/to/chrome` if Chrome is not at `/usr/bin/google-chrome`.
 | File | What it does |
 |---|---|
 | `poster.template.html` | Styles, header (title, authors, logos) and the shared text blocks |
-| `variants.py` | Page layouts built from those blocks; `build.py` picks the final one (`E`) |
+| `variants.py` | Page layouts built from those blocks; `build.py` picks the final one (`F`) |
 | `cards/` | Graphics for the Introduction basics cards (asynchronous, proactive, real time) |
+| `vivid_archi.py` | Recolours the paper's architecture figure (`fig/foresight_archi_orig.svg`) for the poster |
 | `tune_heights.py` | Sizes the StreamingBench / OVO-Bench charts to OmniPro's height |
 | `make_charts.py` | Vector charts: OmniPro per task, StreamingBench, OVO-Bench, ablation |
 | `make_teaser_poster.py` | Teaser with green real-time / red slower-than-video regions |

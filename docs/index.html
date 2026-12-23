@@ -131,6 +131,16 @@ h1 .name{color:var(--accent)}
 .affils{color:var(--muted);font-size:.95rem;max-width:860px;margin:0 auto}
 .affils span{display:inline-block;margin:0 8px}
 .notes{color:var(--muted);font-size:.85rem;margin-top:6px}
+.org-logos{display:flex;align-items:center;justify-content:center;gap:34px;flex-wrap:wrap;margin:22px auto 0;max-width:860px}
+.org-logos a{display:inline-flex;align-items:center;text-decoration:none;color:var(--fg)}
+.org-logos img{display:block;height:auto}
+.org-logos .lg-naamii{height:62px;width:auto}
+.org-logos .lg-insait{width:190px}
+.org-logos .lg-ucl{width:110px}
+.org-logos .lg-abdn{gap:8px}
+.org-logos .lg-abdn img{height:46px;width:auto}
+.org-logos .lg-abdn span{font-family:Georgia,"Times New Roman",serif;font-size:.82rem;line-height:1.1;letter-spacing:.5px;text-align:left}
+@media(max-width:760px){.org-logos{gap:18px}.org-logos .lg-insait{width:150px}}
 .buttons{margin:26px 0 8px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:#1d1d1f;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-2px);background:#000}
@@ -292,8 +302,8 @@ footer a{color:var(--muted)}
 <header class="wrap">
   <h1><span class="name">Foresight</span>: Planning Future Perception in Streaming VLMs without Retraining</h1>
   <div class="authors">
-    <span><a class="author-link" href="https://scholar.google.com/citations?user=q5bgiW0AAAAJ&hl=en" target="_blank" rel="noopener">Ashok Prasad Neupane</a><sup>1,*,&dagger;</sup><a href="https://orcid.org/0009-0002-0933-5635" target="_blank" rel="noopener" title="ORCID 0009-0002-0933-5635" style="margin-left:3px"><img src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt="ORCID" width="14" height="14" style="vertical-align:-2px"></a></span>
-    <span>Dipan Bartaula<sup>1,*</sup></span>
+    <span><a class="author-link" href="https://scholar.google.com/citations?user=q5bgiW0AAAAJ&hl=en" target="_blank" rel="noopener">Ashok Prasad Neupane</a><sup>1,&dagger;</sup><a href="https://orcid.org/0009-0002-0933-5635" target="_blank" rel="noopener" title="ORCID 0009-0002-0933-5635" style="margin-left:3px"><img src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt="ORCID" width="14" height="14" style="vertical-align:-2px"></a></span>
+    <span>Dipan Bartaula<sup>1</sup></span>
     <span>Ankit Belbase<sup>2</sup></span>
     <span>Saugat Adhikari<sup>2</sup></span>
     <span>Samip Ghimire<sup>2</sup></span>
@@ -308,7 +318,13 @@ footer a{color:var(--muted)}
     <span><sup>4</sup>University of Aberdeen, UK</span>
     <span><sup>5</sup>INSAIT, Sofia University &ldquo;St. Kliment Ohridski&rdquo;, Bulgaria</span>
   </div>
-  <div class="notes"><sup>*</sup>Equal contribution &nbsp;&nbsp; <sup>&dagger;</sup>Corresponding author: neupane.ashok.9696@gmail.com</div>
+  <div class="notes"><sup>&dagger;</sup>Corresponding author: neupane.ashok.9696@gmail.com</div>
+  <div class="org-logos" aria-label="Affiliated organizations">
+    <a href="https://www.naamii.org.np" target="_blank" rel="noopener" title="NAAMII"><img src="static/img/logos/naamii.svg" alt="NAAMII" class="lg-naamii"></a>
+    <a href="https://insait.ai" target="_blank" rel="noopener" title="INSAIT"><img src="static/img/logos/insait.svg" alt="INSAIT" class="lg-insait"></a>
+    <a href="https://www.ucl.ac.uk" target="_blank" rel="noopener" title="University College London"><img src="static/img/logos/ucl.svg" alt="University College London" class="lg-ucl"></a>
+    <a href="https://www.abdn.ac.uk" target="_blank" rel="noopener" title="University of Aberdeen" class="lg-abdn"><img src="static/img/logos/aberdeen_shield.svg" alt="University of Aberdeen"><span>UNIVERSITY<br>OF ABERDEEN</span></a>
+  </div>
 
   <div class="buttons">
     <a class="btn" href="static/pdf/foresight.pdf" target="_blank">

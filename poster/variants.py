@@ -136,7 +136,7 @@ CARD_CSS = """
 .cg .sm{font-size:12px;fill:#5f6368}
 .cg .smg{font-size:12px;fill:#1e7a3c;font-weight:700}
 .cg .w{fill:#1f9d55}.cg .th{fill:#d1d5db}.cg .tt{font-size:11px;fill:#374151;font-weight:600}
-.cg .tk{fill:#2563eb}.cg .goal{fill:#e53935}.cg .gl{font-size:11px;fill:#fff;font-weight:800}
+.cg .tk{fill:#2563eb}.cg .bt{font-size:11.5px;fill:#fff;font-weight:700}.cg .goal{fill:#e53935}.cg .gl{font-size:11px;fill:#fff;font-weight:800}
 .cg .bad{font-size:13px;fill:#c62828;font-weight:800}.cg .good{font-size:13px;fill:#1e7a3c;font-weight:800}
 .cg .sep{stroke:#e5e7eb;stroke-width:1}.cg .gline{stroke:#e53935;stroke-width:1.5;stroke-dasharray:3 3}
 .cg .ub{fill:#e5e7eb}.cg .ut{font-size:12.5px;fill:#1d1d1f;font-weight:600}

@@ -1,17 +1,13 @@
-<svg viewBox="0 0 400 150" class="cg" role="img" aria-label="Synchronous misses the goal while thinking; asynchronous keeps watching and catches it">
-  <text x="0" y="14" class="lb">Synchronous</text>
-  <g>
-    <rect x="96" y="22" width="74" height="16" rx="3" class="w"/>
-    <rect x="170" y="22" width="110" height="16" rx="3" class="th"/><text x="225" y="34" class="tt" text-anchor="middle">thinking: blind</text>
-    <rect x="280" y="22" width="50" height="16" rx="3" class="w"/>
-    <circle cx="225" cy="53" r="7" class="goal"/><text x="225" y="57" class="gl" text-anchor="middle">!</text><text x="236" y="57" class="sm">goal</text>
-    <text x="400" y="35" class="bad" text-anchor="end">missed</text>
-  </g>
-  <line x1="0" y1="72" x2="400" y2="72" class="sep"/>
-  <text x="0" y="92" class="lb">Asynchronous</text>
-  <text x="0" y="110" class="sm">watch</text><rect x="96" y="99" width="234" height="14" rx="3" class="w"/>
-  <text x="0" y="135" class="sm">think</text>
-  <rect x="120" y="124" width="56" height="14" rx="3" class="tk"/><rect x="216" y="124" width="56" height="14" rx="3" class="tk"/>
-  <line x1="225" y1="96" x2="225" y2="140" class="gline"/><circle cx="225" cy="91" r="7" class="goal"/><text x="225" y="95" class="gl" text-anchor="middle">!</text>
-  <text x="400" y="112" class="good" text-anchor="end">caught</text>
+<svg viewBox="0 0 400 150" class="cg" role="img" aria-label="Synchronous: watch, think (not watching), watch (not thinking); the goal happens while it thinks and is missed. Asynchronous: watch and think run in parallel; the goal is caught.">
+  <text x="0" y="13" class="lb">Synchronous</text><text x="400" y="13" class="bad" text-anchor="end">missed the goal</text>
+  <line x1="185" y1="31" x2="185" y2="58" class="gline"/><circle cx="185" cy="25" r="6.5" class="goal"/><text x="195" y="29" class="sm">goal</text>
+  <rect x="0" y="36" width="98" height="20" rx="3" class="w"/><text x="49" y="50" class="bt" text-anchor="middle">watch</text>
+  <rect x="100" y="36" width="168" height="20" rx="3" class="tk"/><text x="184" y="50" class="bt" text-anchor="middle">think (not watching)</text>
+  <rect x="270" y="36" width="130" height="20" rx="3" class="w"/><text x="335" y="50" class="bt" text-anchor="middle">watch (not thinking)</text>
+  <line x1="0" y1="70" x2="400" y2="70" class="sep"/>
+  <text x="0" y="87" class="lb">Asynchronous</text><text x="400" y="87" class="good" text-anchor="end">caught the goal</text>
+  <line x1="185" y1="105" x2="185" y2="148" class="gline"/><circle cx="185" cy="99" r="6.5" class="goal"/><text x="195" y="103" class="sm">goal</text>
+  <rect x="0" y="108" width="400" height="18" rx="3" class="w"/><text x="300" y="121" class="bt" text-anchor="middle">watch (never stops)</text>
+  <rect x="40" y="130" width="110" height="18" rx="3" class="tk"/><text x="95" y="143" class="bt" text-anchor="middle">think</text>
+  <rect x="215" y="130" width="110" height="18" rx="3" class="tk"/><text x="270" y="143" class="bt" text-anchor="middle">think</text>
 </svg>

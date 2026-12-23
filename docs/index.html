@@ -20,7 +20,7 @@ gtag('config', 'G-CB9M8TYM00', {
 <meta name="author" content="Ashok Prasad Neupane, Dipan Bartaula, Ankit Belbase, Saugat Adhikari, Samip Ghimire, Saroj Poudel, Binod Bhattarai, Danda Pani Paudel">
 <link rel="canonical" href="https://thenaivekid.github.io/foresight/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔭</text></svg>">
+<link rel="icon" type="image/svg+xml" href="static/img/telescope.svg">
 
 <!-- Google Scholar / Highwire Press -->
 <meta name="citation_title" content="Foresight: Planning Future Perception in Streaming VLMs without Retraining">
@@ -128,7 +128,7 @@ section[id],header[id]{scroll-margin-top:64px}
 .nav.scrolled{border-bottom-color:rgba(0,0,0,.14)}
 .nav-wrap{max-width:1040px;margin:0 auto;padding:0 24px;height:54px;display:flex;align-items:center;gap:18px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.01em;color:var(--fg);text-decoration:none;white-space:nowrap;font-size:1.05rem}
-.brand-mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#dff3e7,#cfeadb);font-size:16px}
+.brand-mark{width:28px;height:28px;display:block}
 .nav-links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .nav-links::-webkit-scrollbar{display:none}
 .nav-links a{font-size:14px;font-weight:500;color:var(--fg);opacity:.75;padding:6px 10px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:opacity .2s,color .2s}
@@ -141,8 +141,9 @@ section[id],header[id]{scroll-margin-top:64px}
 .hero{position:relative;padding:118px 0 34px;text-align:center;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:-30% -10% auto;height:760px;z-index:-1;filter:blur(10px);
   background:radial-gradient(38% 48% at 26% 42%,rgba(31,157,85,.20),transparent 70%),radial-gradient(36% 46% at 74% 34%,rgba(14,165,233,.16),transparent 70%)}
-.hero-title{margin:6px auto 12px;font-size:clamp(46px,7.4vw,84px);line-height:1;letter-spacing:-.045em;font-weight:800;
+.hero-title{display:flex;align-items:center;justify-content:center;gap:.16em;margin:6px auto 12px;font-size:clamp(46px,7.4vw,84px);line-height:1;letter-spacing:-.045em;font-weight:800;
   background:linear-gradient(120deg,#14532d 10%,#1f9d55 55%,#0ea5a4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.hero-logo{width:.95em;height:.95em;flex:none;filter:drop-shadow(0 6px 16px rgba(31,157,85,.25))}
 .subtitle{text-wrap:balance;margin:0 auto;max-width:780px;font-size:clamp(19px,2.3vw,25px);line-height:1.35;color:#3c4043;font-weight:500;letter-spacing:-.01em}
 .authors{font-size:1.05rem;margin:26px auto 8px;max-width:860px}
 .authors span{display:inline-block;margin:2px 10px;white-space:nowrap}
@@ -322,7 +323,7 @@ footer a{color:var(--muted)}
 
 <nav class="nav" id="nav">
   <div class="nav-wrap">
-    <a class="brand" href="#top" aria-label="Foresight, back to top"><span class="brand-mark" aria-hidden="true">🔭</span>Foresight</a>
+    <a class="brand" href="#top" aria-label="Foresight, back to top"><img class="brand-mark" src="static/img/telescope.svg" alt="" width="28" height="28">Foresight</a>
     <div class="nav-links">
       <a href="#tldr">Key facts</a>
       <a href="#method">Method</a>
@@ -339,7 +340,7 @@ footer a{color:var(--muted)}
 
 <header class="hero" id="top">
  <div class="wrap">
-  <h1 class="hero-title">Foresight</h1>
+  <h1 class="hero-title"><img class="hero-logo" src="static/img/telescope.svg" alt="" width="84" height="84">Foresight</h1>
   <p class="subtitle">Planning Future Perception in Streaming VLMs without Retraining</p>
   <div class="authors">
     <span><a class="author-link" href="https://scholar.google.com/citations?user=q5bgiW0AAAAJ&hl=en" target="_blank" rel="noopener">Ashok Prasad Neupane</a><sup>1,&dagger;</sup><a href="https://orcid.org/0009-0002-0933-5635" target="_blank" rel="noopener" title="ORCID 0009-0002-0933-5635" style="margin-left:3px"><img src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt="ORCID" width="14" height="14" style="vertical-align:-2px"></a></span>

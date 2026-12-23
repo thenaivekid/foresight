@@ -2,7 +2,7 @@
 
 ![poster preview](preview.png)
 
-**PDF:** [`foresight_poster_A0.pdf`](foresight_poster_A0.pdf) · also on the [project page](https://thenaivekid.github.io/foresight/#poster)
+**PDF:** [`foresight_poster_A0.pdf`](foresight_poster_A0.pdf) · also on the [project page](https://thenaivekid.github.io/foresight/static/pdf/foresight_poster_A0.pdf)
 
 841 × 1189 mm, one page, fonts embedded. Charts and most figures are vector; the
 "one stream" figure is a ~350 dpi raster.

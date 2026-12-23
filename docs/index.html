@@ -121,11 +121,30 @@ gtag('config', 'G-CB9M8TYM00', {
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--fg);background:var(--bg);line-height:1.6}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-header{padding:64px 0 24px;text-align:center}
-h1{font-size:2.5rem;line-height:1.2;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
-h1 .name{color:var(--accent)}
-.subtitle{font-size:1.25rem;color:var(--muted);margin:0 0 24px;font-weight:500}
-.authors{font-size:1.05rem;margin:0 auto 8px;max-width:860px}
+html{scroll-behavior:smooth}
+section[id],header[id]{scroll-margin-top:64px}
+/* ---------- sticky frosted nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.6);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:rgba(0,0,0,.14)}
+.nav-wrap{max-width:1040px;margin:0 auto;padding:0 24px;height:54px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.01em;color:var(--fg);text-decoration:none;white-space:nowrap;font-size:1.05rem}
+.brand-mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#dff3e7,#cfeadb);font-size:16px}
+.nav-links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{font-size:14px;font-weight:500;color:var(--fg);opacity:.75;padding:6px 10px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:opacity .2s,color .2s}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--accent)}
+.nav-gh{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;color:var(--fg);opacity:.8}
+.nav-gh:hover{opacity:1;background:#f1f3f2}
+.nav-gh svg{width:19px;height:19px;fill:currentColor}
+@media(max-width:860px){.nav-links{display:none}.nav-gh{margin-left:auto}}
+/* ---------- hero ---------- */
+.hero{position:relative;padding:118px 0 34px;text-align:center;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto;height:760px;z-index:-1;filter:blur(10px);
+  background:radial-gradient(38% 48% at 26% 42%,rgba(31,157,85,.20),transparent 70%),radial-gradient(36% 46% at 74% 34%,rgba(14,165,233,.16),transparent 70%)}
+.hero-title{margin:6px auto 12px;font-size:clamp(46px,7.4vw,84px);line-height:1;letter-spacing:-.045em;font-weight:800;
+  background:linear-gradient(120deg,#14532d 10%,#1f9d55 55%,#0ea5a4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.subtitle{text-wrap:balance;margin:0 auto;max-width:780px;font-size:clamp(19px,2.3vw,25px);line-height:1.35;color:#3c4043;font-weight:500;letter-spacing:-.01em}
+.authors{font-size:1.05rem;margin:26px auto 8px;max-width:860px}
 .authors span{display:inline-block;margin:2px 10px;white-space:nowrap}
 .authors sup,.affils sup{font-size:.7em}
 .affils{color:var(--muted);font-size:.95rem;max-width:860px;margin:0 auto}
@@ -141,12 +160,14 @@ h1 .name{color:var(--accent)}
 .org-logos .lg-abdn img{height:46px;width:auto}
 .org-logos .lg-abdn span{font-family:Georgia,"Times New Roman",serif;font-size:.82rem;line-height:1.1;letter-spacing:.5px;text-align:left}
 @media(max-width:760px){.org-logos{gap:18px}.org-logos .lg-insait{width:150px}}
-.buttons{margin:26px 0 8px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:#1d1d1f;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-2px);background:#000}
+.buttons{margin:26px 0 8px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:rgba(0,0,0,.055);color:var(--fg);text-decoration:none;font-weight:600;font-size:.95rem;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);background:rgba(0,0,0,.09)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:#178246}
+.btn .arxiv-icon{height:18px;width:auto;display:block;filter:brightness(.45) saturate(1.4)}
 .btn.disabled{background:#9aa0a6;cursor:default;pointer-events:none}
 .btn svg{width:18px;height:18px;fill:currentColor}
-.btn .arxiv-icon{height:18px;width:auto;display:block;filter:brightness(0) invert(1)}
 section{padding:40px 0;border-top:1px solid var(--border)}
 section:first-of-type{border-top:none}
 h2{font-size:1.75rem;margin:0 0 18px;text-align:center;font-weight:700}
@@ -180,7 +201,7 @@ tr.ours td:first-child{font-weight:700}
 td.best{font-weight:800}td.second{text-decoration:underline}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid2>*{min-width:0}
 #cost-table th,#cost-table td{white-space:normal}
-@media(max-width:760px){.grid2{grid-template-columns:1fr}h1{font-size:1.8rem}.chart-box{height:340px}}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.chart-box{height:340px}}
 pre{background:#f6f8fa;border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;font-size:.85rem;position:relative}
 .copy{position:absolute;top:8px;right:8px;font:inherit;font-size:.8rem;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:#fff;cursor:pointer}
 .author-link{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
@@ -299,8 +320,27 @@ footer a{color:var(--muted)}
 </head>
 <body>
 
-<header class="wrap">
-  <h1><span class="name">Foresight</span>: Planning Future Perception in Streaming VLMs without Retraining</h1>
+<nav class="nav" id="nav">
+  <div class="nav-wrap">
+    <a class="brand" href="#top" aria-label="Foresight, back to top"><span class="brand-mark" aria-hidden="true">🔭</span>Foresight</a>
+    <div class="nav-links">
+      <a href="#tldr">Key facts</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#efficiency">Efficiency</a>
+      <a href="#ablations">Ablations</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#faq">FAQ</a>
+      <a href="#bibtex">BibTeX</a>
+    </div>
+    <a class="nav-gh" href="https://github.com/thenaivekid/foresight" target="_blank" rel="noopener" aria-label="Code on GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <h1 class="hero-title">Foresight</h1>
+  <p class="subtitle">Planning Future Perception in Streaming VLMs without Retraining</p>
   <div class="authors">
     <span><a class="author-link" href="https://scholar.google.com/citations?user=q5bgiW0AAAAJ&hl=en" target="_blank" rel="noopener">Ashok Prasad Neupane</a><sup>1,&dagger;</sup><a href="https://orcid.org/0009-0002-0933-5635" target="_blank" rel="noopener" title="ORCID 0009-0002-0933-5635" style="margin-left:3px"><img src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt="ORCID" width="14" height="14" style="vertical-align:-2px"></a></span>
     <span>Dipan Bartaula<sup>1</sup></span>
@@ -327,13 +367,14 @@ footer a{color:var(--muted)}
   </div>
 
   <div class="buttons">
-    <a class="btn" href="static/pdf/foresight.pdf" target="_blank">
+    <a class="btn primary" href="static/pdf/foresight.pdf" target="_blank">
       <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9z"/></svg>Paper</a>
     <a class="btn" href="https://github.com/thenaivekid/foresight" target="_blank">
       <svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>Code</a>
     <a class="btn" href="https://arxiv.org/abs/2610.03123" target="_blank">
       <img src="static/img/arxiv-logo.svg" alt="arXiv" class="arxiv-icon"></a>
   </div>
+ </div>
 </header>
 
 <main class="wrap">
@@ -375,7 +416,7 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
-<section>
+<section id="abstract">
   <h2>Abstract</h2>
   <div class="abstract">
     <p>Existing streaming vision-language models (VLMs) continuously perceive and reason over visual streams, but their computational pathways remain fixed throughout inference. Consequently, they cannot adapt computation to evolving scene dynamics, where different future events demand different levels and forms of perception. We show that streaming VLMs inherently possess the ability to anticipate the immediate future, and leverage this capability to dynamically configure future computation in a training-free manner. Realizing such anticipatory computation, however, is very challenging: future anticipation must be sufficiently reliable to guide computation, planning must run concurrently with streaming inference, and online reconfiguration must incur negligible overhead.</p>
@@ -383,7 +424,7 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
-<section>
+<section id="method">
   <h2>Method</h2>
   <figure>
     <div class="anim" id="archAnim">
@@ -409,7 +450,7 @@ footer a{color:var(--muted)}
   </figure>
 </section>
 
-<section>
+<section id="results">
   <h2>Results</h2>
   <div class="tabs" id="tabs">
     <button class="tab active" data-p="omni">OmniPro Online</button>
@@ -421,7 +462,7 @@ footer a{color:var(--muted)}
     <p class="hint">Joint F1 (%) on the OmniPro Online subset that does not need audio (same 932 samples for all methods; Foresight is calibration-free). Click methods to show/hide them; hover bars for values.</p>
     <div class="toggles" id="omni-toggles"></div>
     <div class="chart-box"><canvas id="omniChart"></canvas></div>
-    <div class="tbl-wrap"><table id="omni-table"><tr><th>Method</th><th>Params</th><th>Event-Alert</th><th>Target-Ground</th><th>State-Monitor</th><th>Snap.-Count</th><th>Cond.-Alert</th><th>Cum.-Count</th><th>Event-Narr.</th><th>Dedup.-Count</th><th>Step-Inst.</th><th>Mean</th></tr><tr><td>LiveStar</td><td>8B</td><td>9.7</td><td>0.8</td><td>0.0</td><td>0.0</td><td>14.7</td><td>0.0</td><td>1.6</td><td>0.0</td><td>6.0</td><td>3.6</td></tr><tr><td>MMDuet2</td><td>3B</td><td>12.5</td><td>5.3</td><td class="second">14.9</td><td class="second">11.2</td><td>21.4</td><td>5.3</td><td>3.7</td><td class="second">12.7</td><td class="second">14.7</td><td>11.3</td></tr><tr><td>MiniCPM-o 4.5</td><td>9B</td><td class="best">50.1</td><td class="second">12.6</td><td>9.8</td><td>8.0</td><td class="second">23.8</td><td class="second">9.0</td><td>3.0</td><td>3.8</td><td>1.4</td><td class="second">13.5</td></tr><tr><td>Dispider†</td><td>7B</td><td>2.3</td><td>0.0</td><td>0.0</td><td>0.0</td><td>8.5</td><td>0.3</td><td>4.5</td><td>0.1</td><td>9.7</td><td>2.8</td></tr><tr><td>StreamAgent</td><td>8B</td><td>6.8</td><td>1.4</td><td>4.0</td><td>1.9</td><td>11.3</td><td>0.9</td><td>3.7</td><td>8.1</td><td>7.1</td><td>5.0</td></tr><tr><td>QueryStream</td><td>8B</td><td>8.2</td><td>1.4</td><td>3.1</td><td>1.0</td><td>17.6</td><td>6.6</td><td class="second">7.2</td><td>7.1</td><td>8.3</td><td>6.7</td></tr><tr class="ours"><td>Foresight</td><td>8B</td><td class="second">48.73</td><td class="best">21.53</td><td class="best">20.53</td><td class="best">24.10</td><td class="best">37.92</td><td class="best">20.88</td><td class="best">14.42</td><td class="best">32.94</td><td class="best">23.21</td><td class="best">27.14</td></tr></table></div>
+    <div class="tbl-wrap"><table id="omni-table"><tr><th>Method</th><th>Params</th><th>Event-Alert</th><th>Target-Ground</th><th>State-Monitor</th><th>Snapshot-Count</th><th>Conditional-Alert</th><th>Cumulative-Count</th><th>Event-Narration</th><th>Deduplicated-Count</th><th>Step-Instruction</th><th>Mean</th></tr><tr><td>LiveStar</td><td>8B</td><td>9.7</td><td>0.8</td><td>0.0</td><td>0.0</td><td>14.7</td><td>0.0</td><td>1.6</td><td>0.0</td><td>6.0</td><td>3.6</td></tr><tr><td>MMDuet2</td><td>3B</td><td>12.5</td><td>5.3</td><td class="second">14.9</td><td class="second">11.2</td><td>21.4</td><td>5.3</td><td>3.7</td><td class="second">12.7</td><td class="second">14.7</td><td>11.3</td></tr><tr><td>MiniCPM-o 4.5</td><td>9B</td><td class="best">50.1</td><td class="second">12.6</td><td>9.8</td><td>8.0</td><td class="second">23.8</td><td class="second">9.0</td><td>3.0</td><td>3.8</td><td>1.4</td><td class="second">13.5</td></tr><tr><td>Dispider†</td><td>7B</td><td>2.3</td><td>0.0</td><td>0.0</td><td>0.0</td><td>8.5</td><td>0.3</td><td>4.5</td><td>0.1</td><td>9.7</td><td>2.8</td></tr><tr><td>StreamAgent</td><td>8B</td><td>6.8</td><td>1.4</td><td>4.0</td><td>1.9</td><td>11.3</td><td>0.9</td><td>3.7</td><td>8.1</td><td>7.1</td><td>5.0</td></tr><tr><td>QueryStream</td><td>8B</td><td>8.2</td><td>1.4</td><td>3.1</td><td>1.0</td><td>17.6</td><td>6.6</td><td class="second">7.2</td><td>7.1</td><td>8.3</td><td>6.7</td></tr><tr class="ours"><td>Foresight</td><td>8B</td><td class="second">48.73</td><td class="best">21.53</td><td class="best">20.53</td><td class="best">24.10</td><td class="best">37.92</td><td class="best">20.88</td><td class="best">14.42</td><td class="best">32.94</td><td class="best">23.21</td><td class="best">27.14</td></tr></table></div>
   </div>
   <div class="panel" id="p-sb">
     <p class="hint">StreamingBench accuracy (%). Click a column header to sort.</p>
@@ -436,7 +477,7 @@ footer a{color:var(--muted)}
   <p class="hint" style="margin-top:12px">Numbers are taken from the tables in the paper. See the paper for footnotes and evaluation details.</p>
 </section>
 
-<section>
+<section id="efficiency">
   <h2>Scheduling and execution cost</h2>
   <p class="hint">OmniPro Online, one GH200 shared by both twins. The fixed baseline checks every 1&nbsp;s at a constant 1&nbsp;FPS; Foresight lets each plan choose its next check and FPS.</p>
   <div class="grid2">
@@ -473,7 +514,7 @@ footer a{color:var(--muted)}
   <p class="hint" style="margin-top:10px">Identical examples, video-only input, same frame budget, OVO-Bench v2. Foresight improves its frozen backbone by +6.36 and +16.43 points.</p>
 </section>
 
-<section>
+<section id="ablations">
   <h2>Ablations</h2>
   <p class="hint">Controller and input-processing ablations on OmniPro Online (%). These ablations use Foresight <i>with calibration</i> on its 80% held-out split, rather than calibration-free Foresight on the full subset. Plan-field rows remove the named control while keeping everything else fixed. The input-processing row replaces two-frame clips with individual-frame inputs.</p>
   <div class="tbl-wrap"><table id="abl-table">
@@ -492,7 +533,7 @@ footer a{color:var(--muted)}
   </table></div>
 </section>
 
-<section>
+<section id="analysis">
   <h2>Analysis</h2>
   <div class="grid2">
     <figure><img src="static/img/LLM_Anticipation.png" alt="Anticipation quality against lead time" loading="lazy">
@@ -528,7 +569,7 @@ footer a{color:var(--muted)}
   <p>Results depend on the backbone&#x27;s anticipation and temporal grounding; after a false trigger it may keep reporting the event; and it is sensitive to prompt wording.</p>
 </section>
 
-<section>
+<section id="bibtex">
   <h2>BibTeX</h2>
 <pre id="bib"><button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('bibtxt').innerText);this.innerText='Copied'">Copy</button><code id="bibtxt">@article{neupane2026foresight,
   title   = {Foresight: Planning Future Perception in Streaming VLMs without Retraining},
@@ -550,8 +591,8 @@ footer a{color:var(--muted)}
 const GREEN='#1f9d55';
 const PALETTE=['#9aa0a6','#2563eb','#f59e0b','#a855f7','#ef4444','#0ea5e9','#64748b','#d946ef','#14b8a6','#f97316','#84cc16','#6366f1','#e11d48'];
 
-const OMNI={cols:['Event-Alert','Target-Ground','State-Monitor','Snap.-Count','Cond.-Alert','Cum.-Count','Event-Narr.','Dedup.-Count','Step-Inst.','Mean'],
- groups:'Perception: Event-Alert … Snap.-Count · Comprehension: Cond.-Alert … Event-Narr. · Reasoning: Dedup.-Count, Step-Inst.',
+const OMNI={cols:['Event-Alert','Target-Ground','State-Monitor','Snapshot-Count','Conditional-Alert','Cumulative-Count','Event-Narration','Deduplicated-Count','Step-Instruction','Mean'],
+ groups:'Perception: Event-Alert … Snapshot-Count · Comprehension: Conditional-Alert … Event-Narration · Reasoning: Deduplicated-Count, Step-Instruction',
  rows:[
  ['LiveStar','8B',[9.7,0.8,0.0,0.0,14.7,0.0,1.6,0.0,6.0,3.6]],
  ['MMDuet2','3B',[12.5,5.3,14.9,11.2,21.4,5.3,3.7,12.7,14.7,11.3]],
@@ -594,8 +635,8 @@ const color=(name,i)=>name==='Foresight'?GREEN:PALETTE[i%PALETTE.length];
 // ---------- OmniPro grouped bar chart with toggles ----------
 const omniChart=new Chart(document.getElementById('omniChart'),{
   type:'bar',
-  data:{labels:OMNI.cols,datasets:OMNI.rows.map((r,i)=>({label:`${r[0]} (${r[1]})`,data:r[2],backgroundColor:color(r[0],i),borderRadius:3,hidden:!['MMDuet2','MiniCPM-o 4.5','QueryStream','Foresight'].includes(r[0])}))},
-  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw}`}}},
+  data:{labels:OMNI.cols.map(c=>c.split('-')),datasets:OMNI.rows.map((r,i)=>({label:`${r[0]} (${r[1]})`,data:r[2],backgroundColor:color(r[0],i),borderRadius:3,hidden:!['MMDuet2','MiniCPM-o 4.5','QueryStream','Foresight'].includes(r[0])}))},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:c=>OMNI.cols[c[0].dataIndex],label:c=>`${c.dataset.label}: ${c.raw}`}}},
     scales:{y:{beginAtZero:true,title:{display:true,text:'Joint F1 (%)'}}}}
 });
 const tg=document.getElementById('omni-toggles');
@@ -820,6 +861,17 @@ new Chart(document.getElementById('nextChart'),{type:'bar',
   new IntersectionObserver(e=>{visible=e[0].isIntersecting;},{threshold:.2}).observe(el);
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){dim.remove();ph.remove();cap.remove();}
   else requestAnimationFrame(frame);
+})();
+
+// ---------- nav: hairline on scroll + scrollspy ----------
+(function(){
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('scrolled',window.scrollY>8);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const links=[...document.querySelectorAll('.nav-links a')];
+  const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('active'));map.get(e.target.id)?.classList.add('active');}});},{rootMargin:'-45% 0px -50% 0px'});
+  map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el);});
 })();
 
 // ---------- tabs ----------

@@ -144,7 +144,8 @@ CARD_CSS = """
 .cg .fb{fill:none;stroke:#1d1d1f;stroke-width:1}.cg .win{fill:rgba(31,157,85,.25)}
 .cg .ax{stroke:#1d1d1f;stroke-width:1.5}.cg .axh{fill:#1d1d1f}.cg .ud{fill:#6b7280}.cg .md{fill:#1f9d55}
 .cg .bgr{fill:none}.cg .slow{stroke:#e53935;stroke-width:3;fill:none}.cg .fast{stroke:#1f9d55;stroke-width:3;fill:none}
-.insight .mi{font-size:8.6mm;margin-bottom:3mm}
+.insight .mi{font-size:10.2mm;line-height:1.25;margin-bottom:4mm}
+.insight .mi .ic{margin-top:2.8mm}
 .concl.stack .box li{font-size:8.2mm}
 .concl.stack .box h4{font-size:9mm}
 """
@@ -205,6 +206,7 @@ h2.st::before{display:none}
 .gl{flex:0 0 %dmm;min-width:0;display:flex;flex-direction:column;gap:5mm}
 .gr{flex:0 0 %dmm;min-width:0;display:flex;flex-direction:column;gap:5mm}
 .gr h3,.gl h3{margin-bottom:1.5mm}
+.obs{font-size:11.5mm;font-weight:800;color:var(--fg);margin-bottom:4mm}
 """ % (L, Rw)
 def h2n(n, t): return f'<h2 class="st"><span class="step">{n}</span>{t}</h2>'
 QF = QTEXT.replace('class="q"', 'class="qfull"')
@@ -214,7 +216,7 @@ V["F"] = page(f'''
   {QF}
   <div class="gridrow">
     <div class="gl">{CARDS}</div>
-    <div class="gr" style="justify-content:space-between">{TEASER}<div class="insight">{INSIGHTS}</div></div>
+    <div class="gr" style="justify-content:space-between">{TEASER}<div class="insight"><div class="obs">Our observations</div>{INSIGHTS}</div></div>
   </div>
 </section>
 <div class="gridrow">

@@ -49,8 +49,8 @@ h3{font-size:9.6mm;font-weight:700;margin-bottom:3mm;color:#333}
 .cap{font-size:6.6mm;color:var(--mut);margin-top:2.5mm;line-height:1.3}
 
 /* intro */
-.q{font-size:10.4mm;font-weight:600;font-style:italic;line-height:1.25;color:var(--gd);margin-bottom:7mm;padding:3mm 0 3mm 6mm;border-left:2.2mm solid var(--g)}
-.mi{display:flex;gap:5mm;align-items:flex-start;font-size:9.6mm;line-height:1.26;margin-bottom:5.5mm}
+.q{font-size:10.4mm;font-weight:600;font-style:italic;line-height:1.25;color:var(--gd);margin-bottom:5mm;padding:3mm 0 3mm 6mm;border-left:2.2mm solid var(--g)}
+.mi{display:flex;gap:5mm;align-items:flex-start;font-size:9.2mm;line-height:1.24;margin-bottom:3.6mm}
 .mi .ic{flex:0 0 7.5mm;height:7.5mm;border-radius:50%;background:var(--g);margin-top:2.4mm}
 .mi b{font-weight:800}
 
@@ -69,11 +69,11 @@ h3{font-size:9.6mm;font-weight:700;margin-bottom:3mm;color:#333}
 
 /* conclusion */
 .concl{display:grid;grid-template-columns:1fr 1fr;gap:7mm;height:100%}
-.box{border-radius:7mm;padding:7mm 8mm}
-.box h4{font-size:9mm;font-weight:800;margin-bottom:4mm}
-.box ul{list-style:none;display:flex;flex-direction:column;gap:4mm}
-.box li{font-size:8.2mm;line-height:1.26;padding-left:7mm;position:relative}
-.box li::before{content:"";position:absolute;left:0;top:2.8mm;width:3.6mm;height:3.6mm;border-radius:50%}
+.box{border-radius:6mm;padding:5mm 7mm}
+.box h4{font-size:8.4mm;font-weight:800;margin-bottom:3mm}
+.box ul{list-style:none;display:flex;flex-direction:column;gap:2.5mm}
+.box li{font-size:7.6mm;line-height:1.25;padding-left:6.5mm;position:relative}
+.box li::before{content:"";position:absolute;left:0;top:2.6mm;width:3.6mm;height:3.6mm;border-radius:50%}
 .box.take{background:var(--gll)} .box.take li::before{background:var(--g)}
 .box.lim{background:#f5f5f6} .box.lim li::before{background:#9aa3ad}
 .box b{font-weight:800}
@@ -81,6 +81,20 @@ h3{font-size:9.6mm;font-weight:700;margin-bottom:3mm;color:#333}
 .qrcol img{width:94mm;height:94mm;display:block}
 .qrt{font-size:8.6mm;font-weight:800;margin-top:3mm}
 .qrl{font-size:6.4mm;color:var(--mut);margin-top:1mm}
+/* basics: streaming film strip */
+.basic{background:#f7f8f8;border-radius:6mm;padding:4.5mm 6mm 3.5mm;margin:0 0 3.5mm}
+.bh{display:flex;align-items:baseline;gap:5mm;margin-bottom:4mm}
+.bt{font-size:10.4mm;font-weight:800;color:var(--fg)}
+.bd{font-size:8.2mm;line-height:1.25;color:#333}
+.strip{position:relative;display:flex;gap:1.6mm;align-items:center;background:#1d1d1f;border-radius:2.5mm;padding:4.6mm 2.4mm;
+  background-image:radial-gradient(circle at 2.2mm 2.2mm,#f7f8f8 1.1mm,transparent 1.3mm),radial-gradient(circle at 2.2mm 2.2mm,#f7f8f8 1.1mm,transparent 1.3mm);
+  background-size:5.4mm 4.6mm,5.4mm 4.6mm;background-position:0 0,0 100%;background-repeat:repeat-x,repeat-x}
+.fr{position:relative;flex:1;min-width:0;aspect-ratio:411/211;overflow:hidden;border-radius:1mm}
+.fr img{width:100%;height:100%;object-fit:cover;display:block}
+.fr.fut b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13mm;font-weight:800;color:#5f6368}
+.now{flex:0 0 2.2mm;align-self:stretch;margin:-4.6mm 1mm;background:var(--g);position:relative;border-radius:1mm}
+.now span{position:absolute;bottom:-10.5mm;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;font-weight:800;font-size:6.6mm;padding:.6mm 3mm;border-radius:99px;white-space:nowrap}
+.axis{display:flex;justify-content:space-between;font-size:6.4mm;color:var(--mut);margin-top:2.2mm;padding:0 1mm}
 </style>
 </head>
 <body>
@@ -113,6 +127,11 @@ h3{font-size:9.6mm;font-weight:700;margin-bottom:3mm;color:#333}
       <h2>Introduction</h2>
       <div style="margin-top:5mm">
         <div class="q">Can an off-the-shelf VLM be a proactive streaming assistant without any training?</div>
+        <div class="basic">
+          <div class="bh"><span class="bt">Streaming</span><span class="bd">The video arrives frame by frame. The model can&rsquo;t see the future and must respond while it plays.</span></div>
+          <div class="strip"><div class="fr"><img src="fig/frames/f00.jpg" alt=""></div><div class="fr"><img src="fig/frames/f01.jpg" alt=""></div><div class="fr"><img src="fig/frames/f03.jpg" alt=""></div><div class="fr"><img src="fig/frames/f08.jpg" alt=""></div><div class="fr"><img src="fig/frames/f09.jpg" alt=""></div><div class="now"><span>now</span></div><div class="fr fut"><img src="fig/frames/f10_future.jpg" alt=""><b>?</b></div><div class="fr fut"><img src="fig/frames/f11_future.jpg" alt=""><b>?</b></div><div class="fr fut"><img src="fig/frames/f12_future.jpg" alt=""><b>?</b></div></div>
+          <div class="axis"><span>&larr; seen so far</span><span>not seen yet &rarr;</span></div>
+        </div>
         <div class="mi"><span class="ic"></span><div>Off-the-shelf VLMs can already work in streaming, proactive settings. They need a better <b>architecture</b>, not more training.</div></div>
         <div class="mi"><span class="ic"></span><div>Off-the-shelf VLMs can already <b>anticipate</b> what is going to happen in the next few seconds. No one is using it to plan the compute.</div></div>
         <div class="mi"><span class="ic"></span><div><b>Asynchronous.</b> Keep watching while speaking. Never block, or important events are missed.</div></div>
@@ -171,13 +190,13 @@ h3{font-size:9.6mm;font-weight:700;margin-bottom:3mm;color:#333}
     <h2>Conclusion</h2>
     <div class="concl">
       <div class="box take"><h4>Takeaways</h4><ul>
-        <li><b>Anticipation is a control signal:</b> use it to decide where compute goes.</li>
-        <li><b>Training-free:</b> gains come for free with stronger backbones.</li>
+        <li>Anticipation can steer compute.</li>
+        <li>No training, no calibration.</li>
       </ul></div>
       <div class="box lim"><h4>Limitations</h4><ul>
-        <li>Foresight fades within seconds, so the planner must check often.</li>
-        <li>Bounded by the backbone: its temporal grounding, activity recognition and overall video understanding cap what Foresight can do.</li>
-        <li>No memory system: older context is compacted or evicted from a fixed KV-cache budget.</li>
+        <li>Anticipation lasts only seconds.</li>
+        <li>Capped by the backbone&rsquo;s video understanding.</li>
+        <li>No long-term memory.</li>
       </ul></div>
     </div>
   </section>

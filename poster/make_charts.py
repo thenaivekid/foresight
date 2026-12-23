@@ -46,7 +46,7 @@ for i, (k, v) in enumerate(omni.items()):
 ax.bar_label(ax.containers[-1], labels=["48.73","21.53","20.53","24.10","37.92","20.88","14.42","32.94","23.21","27.14"],
              fontsize=16, rotation=90, fontweight="bold", color=GREEN, padding=3)
 ax.axvspan(len(tasks) - 1.5, len(tasks) - 0.5, color="#eaf7ef", zorder=-1)
-ax.set_xticks(x, tasks, fontsize=15.5)
+ax.set_xticks(x, [t.replace("\n", " ") for t in tasks], fontsize=14, rotation=28, ha="right", rotation_mode="anchor")
 ax.set_ylabel("Joint F1 (%)")
 ax.set_ylim(0, 66)
 ax.grid(axis="y", color="#e5e7eb"); ax.set_axisbelow(True)
@@ -56,7 +56,7 @@ save(fig, "chart_omnipro")
 
 
 # ---------------- overall accuracy, one bar per method, with gain over the backbone ----------------
-OVERALL_H = float(os.environ.get("OVERALL_H", "9.72"))
+OVERALL_H = float(os.environ.get("OVERALL_H", "11.054"))
 
 
 def overall(name, rows, gain, xlabel):
@@ -208,8 +208,8 @@ def abl_f1(name, figsize):
     save(fig, name)
 
 
-abl_compute("chart_abl_compute", (4.6, 4.4))
-abl_f1("chart_abl_f1", (4.6, 4.4))
+abl_compute("chart_abl_compute", (4.6, 5.6))
+abl_f1("chart_abl_f1", (4.6, 5.6))
 print("variants ok")
 omni_horizontal("chart_omnipro_h2", (7.6, 10.2))
 for nm, h in (("short", 6.0),):

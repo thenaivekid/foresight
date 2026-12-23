@@ -237,7 +237,7 @@ def axis_break(ax, at_x=None, at_y=None):
             ax.plot([-0.03, 0.03], [0.03 + dy - d, 0.03 + dy + d], **kw)
 
 
-def overall_zoom(name, rows, gain, figsize, x0=40, x1=74):
+def overall_zoom(name, rows, gain, figsize, x0=40, x1=74, step=10):
     rows = sorted(rows, key=lambda r: -r[1])
     fig, ax = plt.subplots(figsize=figsize)
     ys = np.arange(len(rows))
@@ -257,7 +257,7 @@ def overall_zoom(name, rows, gain, figsize, x0=40, x1=74):
     ax.plot([xa - 1.0, xa], [yb, yb], color=GREEN, lw=2.6); ax.plot([xa - 1.0, xa], [yf, yf], color=GREEN, lw=2.6)
     ax.text(xa + 0.6, (yb + yf) / 2, gain, color=GREEN, fontsize=24, fontweight="bold", va="center", ha="left", rotation=90)
     ax.invert_yaxis()
-    ax.set_xlim(x0, x1); ax.set_xticks(list(range(x0, x1 - 3, 10)))
+    ax.set_xlim(x0, x1); ax.set_xticks(list(range(x0, x1 - 3, step)))
     ax.set_xlabel(f"Overall accuracy (%), axis starts at {x0}", fontsize=17)
     ax.tick_params(axis="y", length=0, labelsize=18); ax.tick_params(axis="x", labelsize=17)
     ax.spines["left"].set_visible(False)
@@ -272,7 +272,7 @@ SB_ROWS = [("Foresight", 64.77), ("MiniCPM-o 4.5", 62.70), ("StreamForest", 60.8
 OVO_ROWS = [("StreamBridge", 62.57), ("Foresight", 62.29), ("MiniCPM-o 4.5", 59.70),
             ("StreamForest", 55.57), ("StreamAgent", 49.40), ("QueryStream", 47.51),
             ("Qwen3-VL-8B (backbone)", 45.86), ("TimeChat-Online", 45.60), ("Dispider", 41.78)]
-overall_zoom("chart_sb_zoom", SB_ROWS, "+6.36", (11.2, 4.05))
+overall_zoom("chart_sb_zoom", SB_ROWS, "+6.36", (11.2, 4.05), x0=50, x1=72, step=5)
 overall_zoom("chart_ovo_zoom", OVO_ROWS, "+16.43", (11.2, 4.45))
 
 

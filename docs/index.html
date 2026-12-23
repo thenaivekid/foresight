@@ -15,7 +15,7 @@ gtag('config', 'G-CB9M8TYM00', {
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foresight: Planning Future Perception in Streaming VLMs without Retraining</title>
-<meta name="description" content="Foresight: a training-free streaming video LLM (streaming VLM) for proactive, real-time video understanding. Two Siamese copies of one frozen VLM share a KV cache; one watches the stream while the other plans ahead (when to check, what to look for, how many FPS). Best on OmniPro Online, StreamingBench and OVO-Bench forward active responding.">
+<meta name="description" content="Foresight: a training-free streaming video LLM (streaming VLM) for proactive, real-time video understanding. Two Siamese copies of one frozen VLM share a KV cache; one watches the stream while the other plans ahead (when to check, what to look for, how many FPS). 27.14 mean joint F1 on OmniPro Online with no calibration (+13.6 over the strongest trained baseline), +6.36 on StreamingBench and +16.43 on OVO-Bench over its frozen backbone, at 0.67 s of compute per second of video.">
 <meta name="keywords" content="Foresight, streaming video LLM, streaming VLM, streaming vision-language model, streaming video understanding, proactive video understanding, proactive streaming video, real-time video LLM, online video understanding, online video LLM, real-time video assistant, proactive video question answering, streaming video question answering, training-free video LLM, asynchronous inference, anticipatory computation, adaptive frame sampling, shared KV cache, Qwen3-VL, OmniPro, StreamingBench, OVO-Bench, VideoLLM-online, MMDuet, Dispider, StreamBridge, StreamAgent, LiveStar, StreamMind">
 <meta name="author" content="Ashok Prasad Neupane, Dipan Bartaula, Ankit Belbase, Saugat Adhikari, Samip Ghimire, Saroj Poudel, Binod Bhattarai, Danda Pani Paudel">
 <link rel="canonical" href="https://thenaivekid.github.io/foresight/">
@@ -46,12 +46,12 @@ gtag('config', 'G-CB9M8TYM00', {
 <meta property="og:site_name" content="Foresight">
 <meta property="og:url" content="https://thenaivekid.github.io/foresight/">
 <meta property="og:title" content="Foresight: Planning Future Perception in Streaming VLMs without Retraining">
-<meta property="og:description" content="Training-free proactive inference for streaming VLMs: anticipate the future, plan your own perception. Best joint F1 on OmniPro Online.">
+<meta property="og:description" content="Training-free, calibration-free proactive inference for streaming VLMs: anticipate the future, plan your own perception. 27.14 joint F1 on OmniPro Online, faster than real time.">
 <meta property="og:image" content="https://thenaivekid.github.io/foresight/static/img/teaser_E.png">
 <meta property="og:image:alt" content="Foresight teaser: proactive, asynchronous streaming VLM inference">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Foresight: Planning Future Perception in Streaming VLMs without Retraining">
-<meta name="twitter:description" content="Training-free proactive inference for streaming VLMs. Best joint F1 on OmniPro Online.">
+<meta name="twitter:description" content="Training-free, calibration-free proactive inference for streaming VLMs. 27.14 joint F1 on OmniPro Online, faster than real time.">
 <meta name="twitter:image" content="https://thenaivekid.github.io/foresight/static/img/teaser_E.png">
 
 <script type="application/ld+json">
@@ -60,10 +60,11 @@ gtag('config', 'G-CB9M8TYM00', {
  "@type": "ScholarlyArticle",
  "headline": "Foresight: Planning Future Perception in Streaming VLMs without Retraining",
  "name": "Foresight: Planning Future Perception in Streaming VLMs without Retraining",
- "description": "Foresight is a training-free method that makes streaming vision-language models (video LLMs) proactive: a Siamese LLM runs ahead of the video stream to anticipate future events and plan when, what and how densely to perceive. Best joint F1 on OmniPro Online.",
+ "description": "Foresight is a training-free method that makes streaming vision-language models (video LLMs) proactive: a Siamese LLM runs ahead of the video stream to anticipate future events and plan when, what and how densely to perceive. 27.14 mean joint F1 on OmniPro Online without calibration.",
  "url": "https://thenaivekid.github.io/foresight/",
  "image": "https://thenaivekid.github.io/foresight/static/img/teaser_E.png",
  "datePublished": "2026-10-02",
+ "dateModified": "2026-12-23",
  "inLanguage": "en",
  "author": [
   {
@@ -143,7 +144,7 @@ p{margin:0 0 14px}
 figure{margin:0 0 12px}
 figure img{width:100%;height:auto;border-radius:10px;display:block}
 figcaption{color:var(--muted);font-size:.92rem;margin-top:10px}
-.highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0 8px}
+.highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:24px 0 8px}
 .hl{background:var(--soft);border-radius:14px;padding:20px;text-align:center}
 .hl .num{font-size:2.1rem;font-weight:800;color:var(--accent)}
 .hl .lbl{font-size:.92rem;color:var(--muted)}
@@ -165,7 +166,8 @@ th:first-child,td:first-child{text-align:left}
 tr.ours td{background:#eaf7ef}
 tr.ours td:first-child{font-weight:700}
 td.best{font-weight:800}td.second{text-decoration:underline}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid2>*{min-width:0}
+#cost-table th,#cost-table td{white-space:normal}
 @media(max-width:760px){.grid2{grid-template-columns:1fr}h1{font-size:1.8rem}.chart-box{height:340px}}
 pre{background:#f6f8fa;border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;font-size:.85rem;position:relative}
 .copy{position:absolute;top:8px;right:8px;font:inherit;font-size:.8rem;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:#fff;cursor:pointer}
@@ -182,8 +184,14 @@ pre{background:#f6f8fa;border:1px solid var(--border);border-radius:10px;padding
 #teaserAnim.play .tag{animation:fadeIn .6s ease-out 1s forwards}
 @media(prefers-reduced-motion:reduce){.ring{display:none}.tag{opacity:1}}
 .replay{position:absolute;right:10px;bottom:10px;font:inherit;font-size:.8rem;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.92);cursor:pointer}
-#archAnim svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.stage{position:absolute;left:2%;top:3%;background:rgba(29,29,31,.88);color:#fff;font-size:.85rem;font-weight:600;padding:6px 14px;border-radius:999px;transition:opacity .3s}
+#archAnim svg{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1761/850;pointer-events:none}
+.arch-status{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin-top:8px;padding-right:100px;min-height:62px}
+.arch-status .pill{font-size:.82rem;font-weight:600;padding:5px 12px;border-radius:999px;color:#fff;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arch-status .ingest{background:#b45309;display:inline-flex;align-items:center;gap:7px}
+.arch-status .think{background:#1d4ed8}
+.arch-status .live{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:760px){.arch-status .pill{white-space:normal;font-size:.72rem}}
 #streamAnim{padding-bottom:44px}
 #streamAnim .dim{position:absolute;top:0;bottom:44px;right:0;background:rgba(255,255,255,.62);pointer-events:none}
 #streamAnim .playhead{position:absolute;top:4%;bottom:calc(44px + 10%);width:3px;margin-left:-1.5px;background:#1f9d55;box-shadow:0 0 10px #1f9d55;pointer-events:none}
@@ -212,7 +220,7 @@ footer a{color:var(--muted)}
    "name": "Does Foresight need retraining or fine-tuning?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. The Qwen3-VL-8B backbone stays frozen; only response thresholds are calibrated on a 20% split."
+    "text": "No. The Qwen3-VL-8B backbone stays frozen and nothing is calibrated: a single fixed evidence threshold (p_hit >= 0.5) is shared by all nine OmniPro tasks, with no fitting to benchmark data."
    }
   },
   {
@@ -236,7 +244,7 @@ footer a{color:var(--muted)}
    "name": "How does Foresight perform on OmniPro?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "It reaches 23.0 mean joint F1 on OmniPro Online (no-audio subset), versus 13.5 for MiniCPM-o 4.5, the strongest trained baseline."
+    "text": "Without any calibration it reaches 27.14 mean joint F1 on OmniPro Online (932-sample no-audio subset), versus 13.5 for MiniCPM-o 4.5, the strongest trained baseline (+13.6 points). Time F1 is 46.85 and content accuracy 59.24; the standard deviation over three end-to-end runs is 1.06."
    }
   },
   {
@@ -244,7 +252,7 @@ footer a{color:var(--muted)}
    "name": "How does it do on StreamingBench and OVO-Bench?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "66.0 overall on StreamingBench (+6.7 over the backbone, best in the paper's table) and +15.4 on OVO-Bench, including +18.7 on Forward Active Responding."
+    "text": "64.77 overall on StreamingBench (best in the paper's table) and 62.29 on OVO-Bench. On identical samples it improves its matched frozen Qwen3-VL-8B backbone by 6.36 and 16.43 points and leads MiniCPM-o 4.5 by 3.32 and 3.19 points."
    }
   },
   {
@@ -253,6 +261,14 @@ footer a{color:var(--muted)}
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Dispider and StreamBridge rely on separately trained decision modules; StreamAgent plans on a fixed schedule. Foresight uses one frozen model with a shared KV cache, and its own plan sets the next check time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Foresight fast enough for real time?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. On one GH200 shared by both twins, Foresight uses 0.67 s of computation per second of video. Letting the model choose its own next check and FPS cuts compute 2.5x versus a fixed 1 s / 1 FPS schedule (1.70 s per video second) while improving joint F1 from 24.63 to 27.14."
    }
   },
   {
@@ -319,10 +335,11 @@ footer a{color:var(--muted)}
     <p><b>TL;DR:</b> Foresight makes streaming vision-language models (video LLMs) proactive <b>without any training</b>: a second copy of the same frozen model runs ahead of the video stream, predicts what will happen, and plans when to look, what to check and how many frames to sample.</p>
     <ul>
       <li><b>Task:</b> proactive, real-time streaming video understanding (streaming VLM / online video LLM).</li>
-      <li><b>Training-free:</b> frozen Qwen3-VL-8B backbone; only response thresholds are calibrated.</li>
+      <li><b>Training-free and calibration-free:</b> frozen Qwen3-VL-8B backbone; one fixed evidence threshold (p<sub>hit</sub> &ge; 0.5) shared by all tasks.</li>
       <li><b>Architecture:</b> two Siamese LLMs sharing weights, encoders and one KV cache; the Ingest LLM writes, the Think LLM plans asynchronously from a snapshot.</li>
-      <li><b>OmniPro Online:</b> 23.0 mean joint F1, best overall (MiniCPM-o 4.5: 13.5).</li>
-      <li><b>StreamingBench:</b> 66.0 overall (+6.7 over backbone). <b>OVO-Bench:</b> +15.4 over backbone, +18.7 on Forward Active Responding.</li>
+      <li><b>OmniPro Online:</b> 27.14 mean joint F1, best overall and +13.6 over the strongest trained baseline (MiniCPM-o 4.5: 13.5).</li>
+      <li><b>StreamingBench:</b> 64.77 overall, best in table. <b>OVO-Bench:</b> 62.29 overall. On matched samples: +6.36 and +16.43 over the frozen backbone.</li>
+      <li><b>Faster than real time:</b> 0.67 s of compute per video second, 2.5&times; less than a fixed check schedule, with higher joint F1 (27.14 vs 24.63).</li>
       <li><b>Paper:</b> <a href="https://arxiv.org/abs/2610.03123">arXiv:2610.03123</a> &middot; <b>Code:</b> <a href="https://github.com/thenaivekid/foresight">github.com/thenaivekid/foresight</a></li>
     </ul>
   </div>
@@ -333,16 +350,17 @@ footer a{color:var(--muted)}
     <div class="anim" id="teaserAnim">
       <img src="static/img/teaser_E.png" alt="Foresight teaser">
       <span class="ring" style="left:40.8%;top:14.6%"></span>
-      <span class="ring r2" style="left:73.6%;top:10.6%"></span>
-      <span class="tag" style="left:73.6%;top:10.6%">23.0 joint F1</span>
+      <span class="ring r2" style="left:69.3%;top:15.1%"></span>
+      <span class="tag" style="left:69.3%;top:15.1%">27.14 joint F1 &middot; 0.67 s/s</span>
     </div>
-    <figcaption><b>Foresight shifts streaming VLMs from reactive to proactive inference.</b> Left: existing methods often require additional training, where the proactive and asynchronous nature are vital for human-AI interactivity. Right: Foresight performs better than training based methods while being proactive, asynchronous, and superior to real time inference on the challenging OmniPro benchmark.</figcaption>
+    <figcaption><b>Foresight shifts streaming VLMs from reactive to proactive inference.</b> Left: existing methods often require additional training, where the proactive and asynchronous nature are vital for human-AI interactivity. Right: calibration-free Foresight reaches 27.14 joint F1 on OmniPro Online with 0.67 compute seconds per video second, i.e. faster than real time.</figcaption>
   </figure>
   <div class="highlights">
-    <div class="hl"><div class="num">23.0</div><div class="lbl">mean joint F1 on OmniPro Online, best overall, training-free</div></div>
-    <div class="hl"><div class="num">+6.7</div><div class="lbl">over the Qwen3-VL-8B backbone on StreamingBench</div></div>
-    <div class="hl"><div class="num">+15.4</div><div class="lbl">over the backbone on OVO-Bench</div></div>
-    <div class="hl"><div class="num">0</div><div class="lbl">training steps: frozen backbone</div></div>
+    <div class="hl"><div class="num">27.14</div><div class="lbl">mean joint F1 on OmniPro Online, +13.6 over the best trained baseline</div></div>
+    <div class="hl"><div class="num">0.67&thinsp;s</div><div class="lbl">compute per video second: faster than real time, 2.5&times; cheaper than a fixed schedule</div></div>
+    <div class="hl"><div class="num">+6.36</div><div class="lbl">over the matched frozen backbone on StreamingBench</div></div>
+    <div class="hl"><div class="num">+16.43</div><div class="lbl">over the matched frozen backbone on OVO-Bench</div></div>
+    <div class="hl"><div class="num">0</div><div class="lbl">training steps and no calibration: frozen backbone, one fixed threshold</div></div>
   </div>
 </section>
 
@@ -350,7 +368,7 @@ footer a{color:var(--muted)}
   <h2>Abstract</h2>
   <div class="abstract">
     <p>Existing streaming vision-language models (VLMs) continuously perceive and reason over visual streams, but their computational pathways remain fixed throughout inference. Consequently, they cannot adapt computation to evolving scene dynamics, where different future events demand different levels and forms of perception. We show that streaming VLMs inherently possess the ability to anticipate the immediate future, and leverage this capability to dynamically configure future computation in a training-free manner. Realizing such anticipatory computation, however, is very challenging: future anticipation must be sufficiently reliable to guide computation, planning must run concurrently with streaming inference, and online reconfiguration must incur negligible overhead.</p>
-    <p>To address these challenges, we introduce <b>Foresight</b>, a dual-stream architecture comprising two Siamese LLMs with shared weights, input encoders, and KV cache. The first LLM continuously processes incoming tokens, while the second runs ahead of the stream to anticipate future context, plan future computation, and generate task responses without interrupting streaming inference. Each plan decides when to reason next, what to check then, and how densely to sample, keeping transient evidence separate from persistent control. The resulting computation plan is executed online through an efficient reconfiguration protocol with schema-guided decoding and lightweight diff-based updates, enabling dynamic adaptation with low overhead. With a frozen Qwen3-VL-8B backbone, Foresight achieves 23.0 mean joint F1 on OmniPro Online evaluation beating strongest trained baseline by 9.5%, while improving the backbone by 6.7 on StreamingBench and 15.4 on OVO-Bench, with the largest gain of 18.7 when evidence arrives later in the video stream.</p>
+    <p>To address these challenges, we introduce <b>Foresight</b>, a dual-stream architecture comprising two Siamese LLMs with shared weights, input encoders, and KV cache. The first LLM continuously processes incoming tokens, while the second runs ahead of the stream to anticipate future context, plan future computation, and generate task responses without interrupting streaming inference. Each plan decides when to reason next, what to check then, and how densely to sample, keeping transient evidence separate from persistent control. The resulting computation plan is executed online through an efficient reconfiguration protocol with schema-guided decoding and lightweight diff-based updates, enabling dynamic adaptation with low overhead. With a frozen Qwen3-VL-8B backbone and no calibration, Foresight achieves 27.14 mean joint F1 on OmniPro Online, exceeding the strongest trained baseline by 13.6 points, while improving its matched frozen backbone by 6.36 points on StreamingBench and 16.43 on OVO-Bench.</p>
   </div>
 </section>
 
@@ -363,21 +381,24 @@ footer a{color:var(--muted)}
         <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>
         <g id="boxes"></g><g id="paths"></g><g id="dots"></g>
       </svg>
-      <div class="stage" id="archStage"></div>
+      <div class="arch-status">
+        <span class="pill ingest"><i class="live"></i><span id="archIngest">Ingest · always on</span></span>
+        <span class="pill think" id="archThink">Think · wakes on its own schedule</span>
+      </div>
       <button class="replay" id="archToggle" aria-label="Pause animation">&#10073;&#10073; Pause</button>
     </div>
-    <figcaption><b>Foresight overview.</b> One frozen VLM runs as two twins over a shared KV cache C<sub>t</sub>. The <i>Ingest LLM</i> (perception) appends every frame admitted by the Vision Gate to C<sub>t</sub> and never stops. When a check is due, the <i>Think LLM</i> (planning) reads a snapshot of C<sub>t</sub> and writes a plan &pi;<sub>t</sub> = (s<sub>t</sub>, u<sub>t</sub>): an evidence state s<sub>t</sub> and a control update u<sub>t</sub>. The <i>Live Executor</i> applies u<sub>t</sub> along the green control lines and emits the answer once the evidence is sufficient.</figcaption>
+    <figcaption><b>Foresight overview.</b> One frozen VLM runs as two twins over a shared KV cache C<sub>t</sub>. The <i>Ingest LLM</i> (perception) appends every frame admitted by the Vision Gate to C<sub>t</sub> and never stops. When a check is due, the <i>Think LLM</i> (planning) reads a snapshot of C<sub>t</sub> and writes a plan &pi;<sub>t</sub> = (s<sub>t</sub>, u<sub>t</sub>): an evidence state s<sub>t</sub> and a control update u<sub>t</sub>. The <i>Live Executor</i> applies u<sub>t</sub> along the green control lines and emits the answer once the evidence is sufficient. <i>Animation:</i> amber dots are video frames that flow into the Ingest LLM without ever stopping (grey ones are dropped at the gate); blue is the Think LLM reading a cache snapshot when its own schedule says so; green is the plan being applied, e.g. raising the gate from 1 to 8&nbsp;FPS, compacting the cache, and setting the next wake-up time &Delta;.</figcaption>
   </figure>
   <h3>Foresight on one stream</h3>
   <figure>
     <div class="anim" id="streamAnim">
-      <img src="static/img/state_update.png" alt="Foresight dynamic behavior on one stream" loading="lazy">
+      <img src="static/img/state_update_tokens.png" alt="Foresight dynamic behavior on one stream: stream, admitted frames, token selection, encoder, KV cache, Ingest, Think and plan updates over time" loading="lazy">
       <div class="dim"></div>
       <div class="playhead"></div>
       <div class="s-cap"></div>
       <button class="replay" id="streamToggle" aria-label="Pause animation">&#10073;&#10073; Pause</button>
     </div>
-    <figcaption>Task: &ldquo;Let me know when a player scores a goal.&rdquo; Time runs left to right, and the red line marks the goal. The <i>Ingest</i> never pauses, and the cache grows slowly at 1 fps and faster at 8 fps. The <i>Think</i> LLM wakes only at scheduled checks (green bars), and the interval &Delta; is set by the previous plan. Early plans track only the player and ball. As a shot develops, a plan raises sampling to 8 fps and adds the goalkeeper and net; later plans compact the cache (thus KV-cache drops). Just after the goal, the evidence is sufficient and the answer is emitted; the plan then drops the goalkeeper and net, and sampling returns to 1 fps.</figcaption>
+    <figcaption>Task: &ldquo;Let me know when a player scores a goal.&rdquo; Time runs left to right, and the red line marks the goal. From top to bottom, <i>Stream</i> shows the incoming video, and <i>Admitted</i> shows the frames selected by the model-chosen frame rate as the scene evolves; faded frames are dropped before encoding. <i>Token selection</i> then prunes visual tokens within admitted frames: faded patches indicate removed tokens, while blank slots correspond to dropped frames that never reach this stage (patch overlays are schematic). The <i>Ingest</i> never pauses, and the cache grows slowly at 1 fps and faster at 8 fps. The <i>Think</i> LLM wakes only at scheduled checks (green bars), and the interval &Delta; is set by the previous plan. Early plans track only the player and ball. As a shot develops, a plan raises sampling to 8 fps and adds the goalkeeper and net; later plans compact the cache (thus KV-cache drops). Just after the goal, the evidence is sufficient and the answer is emitted; the plan then drops the goalkeeper and net, and sampling returns to 1 fps.</figcaption>
   </figure>
 </section>
 
@@ -390,30 +411,67 @@ footer a{color:var(--muted)}
   </div>
 
   <div class="panel active" id="p-omni">
-    <p class="hint">Joint F1 (%) on the OmniPro Online subset that does not need audio. Click methods to show/hide them; hover bars for values.</p>
+    <p class="hint">Joint F1 (%) on the OmniPro Online subset that does not need audio (same 932 samples for all methods; Foresight is calibration-free). Click methods to show/hide them; hover bars for values.</p>
     <div class="toggles" id="omni-toggles"></div>
     <div class="chart-box"><canvas id="omniChart"></canvas></div>
-    <div class="tbl-wrap"><table id="omni-table"><tr><th>Method</th><th>Params</th><th>Event-Alert</th><th>Target-Ground</th><th>State-Monitor</th><th>Snap.-Count</th><th>Cond.-Alert</th><th>Cum.-Count</th><th>Event-Narr.</th><th>Dedup.-Count</th><th>Step-Inst.</th><th>Mean</th></tr><tr><td>LiveStar</td><td>8B</td><td>9.7</td><td>0.8</td><td>0.0</td><td>0.0</td><td>14.7</td><td>0.0</td><td>1.6</td><td>0.0</td><td>6.0</td><td>3.6</td></tr><tr><td>MMDuet2</td><td>3B</td><td>12.5</td><td>5.3</td><td class="second">14.9</td><td class="second">11.2</td><td>21.4</td><td>5.3</td><td>3.7</td><td class="second">12.7</td><td class="second">14.7</td><td>11.3</td></tr><tr><td>MiniCPM-o 4.5</td><td>9B</td><td class="best">50.1</td><td class="second">12.6</td><td>9.8</td><td>8.0</td><td class="second">23.8</td><td class="second">9.0</td><td>3.0</td><td>3.8</td><td>1.4</td><td class="second">13.5</td></tr><tr><td>Dispider†</td><td>7B</td><td>2.3</td><td>0.0</td><td>0.0</td><td>0.0</td><td>8.5</td><td>0.3</td><td>4.5</td><td>0.1</td><td>9.7</td><td>2.8</td></tr><tr><td>StreamAgent</td><td>8B</td><td>6.8</td><td>1.4</td><td>4.0</td><td>1.9</td><td>11.3</td><td>0.9</td><td>3.7</td><td>8.1</td><td>7.1</td><td>5.0</td></tr><tr><td>QueryStream</td><td>8B</td><td>8.2</td><td>1.4</td><td>3.1</td><td>1.0</td><td>17.6</td><td>6.6</td><td class="second">7.2</td><td>7.1</td><td>8.3</td><td>6.7</td></tr><tr class="ours"><td>Foresight</td><td>8B</td><td class="second">44.7</td><td class="best">17.9</td><td class="best">16.4</td><td class="best">19.1</td><td class="best">33.8</td><td class="best">16.3</td><td class="best">11.5</td><td class="best">29.2</td><td class="best">18.5</td><td class="best">23.0</td></tr></table></div>
+    <div class="tbl-wrap"><table id="omni-table"><tr><th>Method</th><th>Params</th><th>Event-Alert</th><th>Target-Ground</th><th>State-Monitor</th><th>Snap.-Count</th><th>Cond.-Alert</th><th>Cum.-Count</th><th>Event-Narr.</th><th>Dedup.-Count</th><th>Step-Inst.</th><th>Mean</th></tr><tr><td>LiveStar</td><td>8B</td><td>9.7</td><td>0.8</td><td>0.0</td><td>0.0</td><td>14.7</td><td>0.0</td><td>1.6</td><td>0.0</td><td>6.0</td><td>3.6</td></tr><tr><td>MMDuet2</td><td>3B</td><td>12.5</td><td>5.3</td><td class="second">14.9</td><td class="second">11.2</td><td>21.4</td><td>5.3</td><td>3.7</td><td class="second">12.7</td><td class="second">14.7</td><td>11.3</td></tr><tr><td>MiniCPM-o 4.5</td><td>9B</td><td class="best">50.1</td><td class="second">12.6</td><td>9.8</td><td>8.0</td><td class="second">23.8</td><td class="second">9.0</td><td>3.0</td><td>3.8</td><td>1.4</td><td class="second">13.5</td></tr><tr><td>Dispider†</td><td>7B</td><td>2.3</td><td>0.0</td><td>0.0</td><td>0.0</td><td>8.5</td><td>0.3</td><td>4.5</td><td>0.1</td><td>9.7</td><td>2.8</td></tr><tr><td>StreamAgent</td><td>8B</td><td>6.8</td><td>1.4</td><td>4.0</td><td>1.9</td><td>11.3</td><td>0.9</td><td>3.7</td><td>8.1</td><td>7.1</td><td>5.0</td></tr><tr><td>QueryStream</td><td>8B</td><td>8.2</td><td>1.4</td><td>3.1</td><td>1.0</td><td>17.6</td><td>6.6</td><td class="second">7.2</td><td>7.1</td><td>8.3</td><td>6.7</td></tr><tr class="ours"><td>Foresight</td><td>8B</td><td class="second">48.73</td><td class="best">21.53</td><td class="best">20.53</td><td class="best">24.10</td><td class="best">37.92</td><td class="best">20.88</td><td class="best">14.42</td><td class="best">32.94</td><td class="best">23.21</td><td class="best">27.14</td></tr></table></div>
   </div>
   <div class="panel" id="p-sb">
     <p class="hint">StreamingBench accuracy (%). Click a column header to sort.</p>
     <div class="chart-box"><canvas id="sbChart"></canvas></div>
-    <div class="tbl-wrap"><table id="sb-table"><tr><th>Method</th><th>FPS</th><th>RTVU</th><th>Omni-Source</th><th>Contextual</th><th>Overall</th></tr><tr><td>VideoLLM-Online</td><td>2</td><td>35.99</td><td>28.45</td><td>26.55</td><td>32.48</td></tr><tr><td>Flash-VStream</td><td>1</td><td>23.23</td><td>26.00</td><td>24.12</td><td>24.04</td></tr><tr><td>Dispider</td><td>1</td><td>67.63</td><td>35.66</td><td>33.61</td><td>53.12</td></tr><tr><td>TimeChat-Online‡</td><td>1</td><td>75.36</td><td>36.96</td><td>35.63</td><td>58.11</td></tr><tr><td>StreamAgent</td><td>1</td><td>74.28</td><td>36.26</td><td>34.62</td><td>57.02</td></tr><tr><td>Qwen3-VL-8B-Instruct*</td><td>–</td><td>74.10</td><td>41.90</td><td>39.80</td><td>59.30</td></tr><tr><td>StreamBridge, LLaVA-OV</td><td>1</td><td>68.39</td><td>26.60</td><td>31.74</td><td>50.96</td></tr><tr><td>StreamBridge, LLaVA-OV + Stream-IT</td><td>1</td><td>70.92</td><td>26.30</td><td>29.21</td><td>51.73</td></tr><tr><td>StreamBridge, Qwen2-VL</td><td>1</td><td>72.01</td><td>31.30</td><td>36.57</td><td>55.09</td></tr><tr><td>StreamBridge, Qwen2-VL + Stream-IT</td><td>1</td><td>77.04</td><td>24.10</td><td>32.55</td><td>55.39</td></tr><tr><td>StreamForest‡</td><td>1</td><td>77.14</td><td>38.05</td><td>36.34</td><td>60.80</td></tr><tr><td>MiniCPM-o 4.5</td><td>–</td><td class="second">78.20</td><td class="second">42.10</td><td class="best">44.50</td><td class="second">62.70</td></tr><tr class="ours"><td>Foresight</td><td>adaptive</td><td class="best">79.30</td><td class="best">48.70</td><td class="second">43.80</td><td class="best">66.00</td></tr></table></div>
+    <div class="tbl-wrap"><table id="sb-table"><tr><th>Method</th><th>FPS</th><th>RTVU</th><th>Omni-Source</th><th>Contextual</th><th>Overall</th></tr><tr><td>VideoLLM-Online</td><td>2</td><td>35.99</td><td>28.45</td><td>26.55</td><td>32.48</td></tr><tr><td>Flash-VStream</td><td>1</td><td>23.23</td><td>26.00</td><td>24.12</td><td>24.04</td></tr><tr><td>Dispider</td><td>1</td><td>67.63</td><td>35.66</td><td>33.61</td><td>53.12</td></tr><tr><td>TimeChat-Online‡</td><td>1</td><td>75.36</td><td>36.96</td><td>35.63</td><td>58.11</td></tr><tr><td>StreamAgent</td><td>1</td><td>74.28</td><td>36.26</td><td>34.62</td><td>57.02</td></tr><tr><td>Qwen3-VL-8B-Instruct*</td><td>–</td><td>74.10</td><td>41.90</td><td>39.80</td><td>59.30</td></tr><tr><td>StreamBridge, LLaVA-OV</td><td>1</td><td>68.39</td><td>26.60</td><td>31.74</td><td>50.96</td></tr><tr><td>StreamBridge, LLaVA-OV + Stream-IT</td><td>1</td><td>70.92</td><td>26.30</td><td>29.21</td><td>51.73</td></tr><tr><td>StreamBridge, Qwen2-VL</td><td>1</td><td>72.01</td><td>31.30</td><td>36.57</td><td>55.09</td></tr><tr><td>StreamBridge, Qwen2-VL + Stream-IT</td><td>1</td><td>77.04</td><td>24.10</td><td>32.55</td><td>55.39</td></tr><tr><td>StreamForest‡</td><td>1</td><td>77.14</td><td>38.05</td><td>36.34</td><td>60.80</td></tr><tr><td>MiniCPM-o 4.5</td><td>–</td><td class="second">78.20</td><td class="second">42.10</td><td class="best">44.50</td><td class="second">62.70</td></tr><tr class="ours"><td>Foresight</td><td>adaptive</td><td class="best">79.30</td><td class="best">48.70</td><td class="best">44.50</td><td class="best">64.77</td></tr></table></div>
   </div>
   <div class="panel" id="p-ovo">
     <p class="hint">OVO-Bench accuracy (%). Click a column header to sort.</p>
     <div class="chart-box"><canvas id="ovoChart"></canvas></div>
-    <div class="tbl-wrap"><table id="ovo-table"><tr><th>Method</th><th>Frames</th><th>Real-Time</th><th>Backward</th><th>Forward</th><th>Overall</th></tr><tr><td>Human</td><td>native</td><td>93.20</td><td>92.30</td><td>92.90</td><td>92.80</td></tr><tr><td>Flash-VStream</td><td>1 fps</td><td>28.37</td><td>27.38</td><td>45.09</td><td>33.61</td></tr><tr><td>Dispider</td><td>1 fps</td><td>54.55</td><td>36.06</td><td>34.72</td><td>41.78</td></tr><tr><td>TimeChat-Online</td><td>1 fps</td><td>58.60</td><td>42.00</td><td>36.40</td><td>45.60</td></tr><tr><td>StreamForest</td><td>1 fps</td><td>61.20</td><td>52.02</td><td>53.49</td><td>55.57</td></tr><tr><td>QueryStream</td><td>–</td><td>61.40</td><td>42.10</td><td>39.03</td><td>47.51</td></tr><tr><td>StreamAgent</td><td>1 fps</td><td>61.30</td><td>41.70</td><td>45.40</td><td>49.40</td></tr><tr><td>Qwen3-VL-8B-Instruct*</td><td>–</td><td>61.60</td><td>41.00</td><td>37.70</td><td>46.80</td></tr><tr><td>MiniCPM-o 4.5</td><td>1 fps</td><td>67.30</td><td class="second">55.90</td><td class="second">55.90</td><td>59.70</td></tr><tr><td>StreamBridge, Qwen2-VL-7B + Stream-IT</td><td>1 fps</td><td class="second">71.30</td><td class="best">68.05</td><td>48.36</td><td class="best">62.57</td></tr><tr class="ours"><td>Foresight</td><td>adaptive</td><td class="best">75.02</td><td>55.10</td><td class="best">56.37</td><td class="second">62.16</td></tr></table></div>
+    <div class="tbl-wrap"><table id="ovo-table"><tr><th>Method</th><th>Frames</th><th>Real-Time</th><th>Backward</th><th>Forward</th><th>Overall</th></tr><tr><td>Human</td><td>native</td><td>93.20</td><td>92.30</td><td>92.90</td><td>92.80</td></tr><tr><td>Flash-VStream</td><td>1 fps</td><td>28.37</td><td>27.38</td><td>45.09</td><td>33.61</td></tr><tr><td>Dispider</td><td>1 fps</td><td>54.55</td><td>36.06</td><td>34.72</td><td>41.78</td></tr><tr><td>TimeChat-Online</td><td>1 fps</td><td>58.60</td><td>42.00</td><td>36.40</td><td>45.60</td></tr><tr><td>StreamForest</td><td>1 fps</td><td>61.20</td><td>52.02</td><td>53.49</td><td>55.57</td></tr><tr><td>QueryStream</td><td>–</td><td>61.40</td><td>42.10</td><td>39.03</td><td>47.51</td></tr><tr><td>StreamAgent</td><td>1 fps</td><td>61.30</td><td>41.70</td><td>45.40</td><td>49.40</td></tr><tr><td>Qwen3-VL-8B-Instruct*</td><td>–</td><td>61.60</td><td>41.00</td><td>37.70</td><td>46.80</td></tr><tr><td>MiniCPM-o 4.5</td><td>1 fps</td><td>67.30</td><td class="second">55.90</td><td class="second">55.90</td><td>59.70</td></tr><tr><td>StreamBridge, Qwen2-VL-7B + Stream-IT</td><td>1 fps</td><td class="second">71.30</td><td class="best">68.05</td><td>48.36</td><td class="best">62.57</td></tr><tr class="ours"><td>Foresight</td><td>adaptive</td><td class="best">75.32</td><td>55.17</td><td class="best">56.37</td><td class="second">62.29</td></tr></table></div>
   </div>
   <p class="hint" style="margin-top:12px">Numbers are taken from the tables in the paper. See the paper for footnotes and evaluation details.</p>
 </section>
 
 <section>
+  <h2>Scheduling and execution cost</h2>
+  <p class="hint">OmniPro Online, one GH200 shared by both twins. The fixed baseline checks every 1&nbsp;s at a constant 1&nbsp;FPS; Foresight lets each plan choose its next check and FPS.</p>
+  <div class="grid2">
+    <div class="tbl-wrap"><table id="cost-table">
+      <tr><th>Metric or module</th><th>Fixed schedule/FPS</th><th>Foresight</th></tr>
+      <tr><td>Joint F1</td><td>24.63</td><td class="best">27.14</td></tr>
+      <tr><td>Time F1</td><td>43.26</td><td class="best">46.85</td></tr>
+      <tr><td>Content accuracy</td><td>54.19</td><td class="best">59.24</td></tr>
+      <tr><td>Vision encoder, per video s</td><td>273 ms</td><td class="best">59 ms</td></tr>
+      <tr><td>Ingest prefill, per video s</td><td>396 ms</td><td class="best">98 ms</td></tr>
+      <tr><td>Cache snapshot, per check</td><td>11 ms</td><td>11 ms</td></tr>
+      <tr><td>Think, per check</td><td>3.45 s</td><td class="best">2.07 s</td></tr>
+      <tr><td>Think, per video s</td><td>1,024 ms</td><td class="best">508 ms</td></tr>
+      <tr><td>Readiness-to-check wall time (median)</td><td>1.48 s</td><td class="best">0.84 s</td></tr>
+      <tr class="ours"><td>Computation per video second</td><td>1.70 s</td><td class="best">0.67 s</td></tr>
+    </table></div>
+    <div>
+      <div class="chart-box" style="height:250px"><canvas id="costChart"></canvas></div>
+      <p class="hint" style="margin-top:10px">Compute per second of video (lower is better). Below 1.0 the system keeps up with the stream.</p>
+    </div>
+  </div>
+  <h3 style="text-align:center">The planner checks sooner when an event is coming</h3>
+  <p class="hint">Share of next-check intervals chosen by the Think LLM, grouped by the time remaining until the next annotated event (the planner never sees these annotations).</p>
+  <div class="chart-box" style="height:320px"><canvas id="nextChart"></canvas></div>
+  <h3 style="text-align:center">Matched runs: same protocol, same samples</h3>
+  <div class="tbl-wrap" style="max-width:640px;margin:0 auto"><table id="matched-table">
+    <tr><th>Model</th><th>StreamingBench</th><th>OVO-Bench</th></tr>
+    <tr><td>Qwen3-VL-8B, frozen backbone</td><td>58.41</td><td>45.86</td></tr>
+    <tr><td>QueryStream (Qwen3-VL-8B)</td><td>&ndash;</td><td>46.80</td></tr>
+    <tr><td>StreamAgent</td><td>56.45</td><td>48.41</td></tr>
+    <tr><td>MiniCPM-o 4.5</td><td class="second">61.45</td><td class="second">59.10</td></tr>
+    <tr class="ours"><td>Foresight</td><td class="best">64.77</td><td class="best">62.29</td></tr>
+  </table></div>
+  <p class="hint" style="margin-top:10px">Identical examples, video-only input, same frame budget, OVO-Bench v2. Foresight improves its frozen backbone by +6.36 and +16.43 points.</p>
+</section>
+
+<section>
   <h2>Ablations</h2>
-  <p class="hint">Controller and input-processing ablations on OmniPro Online (%). Plan-field rows remove the named control while keeping everything else fixed. The input-processing row replaces two-frame clips with individual-frame inputs.</p>
+  <p class="hint">Controller and input-processing ablations on OmniPro Online (%). These ablations use Foresight <i>with calibration</i> on its 80% held-out split, rather than calibration-free Foresight on the full subset. Plan-field rows remove the named control while keeping everything else fixed. The input-processing row replaces two-frame clips with individual-frame inputs.</p>
   <div class="tbl-wrap"><table id="abl-table">
     <tr><th>Component</th><th>Ablation</th><th>Time F1</th><th>Joint F1</th></tr>
-    <tr class="ours"><td colspan="2">Full Foresight (as reported)</td><td>43.7</td><td>23.0</td></tr>
+    <tr class="ours"><td colspan="2">Foresight with calibration</td><td>43.7</td><td>23.0</td></tr>
     <tr><td>Think LLM</td><td>Next Check</td><td>43.0</td><td>18.9</td></tr>
     <tr><td>Think LLM</td><td>Next Question</td><td>43.3</td><td>19.4</td></tr>
     <tr><td>Think LLM</td><td>Next Check + Next Question</td><td>43.2</td><td>18.6</td></tr>
@@ -444,17 +502,19 @@ footer a{color:var(--muted)}
   <h3>What is Foresight?</h3>
   <p>Foresight is a training-free, dual-stream architecture for streaming video LLMs. Two Siamese copies of one frozen VLM share weights, input encoders and KV cache: one keeps ingesting the video stream, the other runs ahead to anticipate the future and plan perception.</p>
   <h3>Does Foresight need retraining or fine-tuning?</h3>
-  <p>No. The Qwen3-VL-8B backbone stays frozen; only response thresholds are calibrated on a 20% split.</p>
+  <p>No. The Qwen3-VL-8B backbone stays frozen and nothing is calibrated: a single fixed evidence threshold (p_hit &ge; 0.5) is shared by all nine OmniPro tasks, with no fitting to benchmark data.</p>
   <h3>How does a streaming VLM decide when to respond proactively?</h3>
   <p>In Foresight each plan decides when to reason next, what question to check then, how densely to sample frames (FPS), which objects to track or ignore, and whether there is enough evidence to answer.</p>
   <h3>How does planning avoid blocking perception?</h3>
   <p>Only the Ingest LLM writes to the shared KV cache; the Think LLM plans from a read-only snapshot, so perception and reasoning run asynchronously.</p>
   <h3>How does Foresight perform on OmniPro?</h3>
-  <p>It reaches 23.0 mean joint F1 on OmniPro Online (no-audio subset), versus 13.5 for MiniCPM-o 4.5, the strongest trained baseline.</p>
+  <p>Without any calibration it reaches 27.14 mean joint F1 on OmniPro Online (932-sample no-audio subset), versus 13.5 for MiniCPM-o 4.5, the strongest trained baseline (+13.6 points). Time F1 is 46.85 and content accuracy 59.24; the standard deviation over three end-to-end runs is 1.06.</p>
   <h3>How does it do on StreamingBench and OVO-Bench?</h3>
-  <p>66.0 overall on StreamingBench (+6.7 over the backbone, best in the paper&#x27;s table) and +15.4 on OVO-Bench, including +18.7 on Forward Active Responding.</p>
+  <p>64.77 overall on StreamingBench (best in the paper&#x27;s table) and 62.29 on OVO-Bench. On identical samples it improves its matched frozen Qwen3-VL-8B backbone by 6.36 and 16.43 points and leads MiniCPM-o 4.5 by 3.32 and 3.19 points.</p>
   <h3>How is Foresight different from StreamAgent, Dispider or StreamBridge?</h3>
   <p>Dispider and StreamBridge rely on separately trained decision modules; StreamAgent plans on a fixed schedule. Foresight uses one frozen model with a shared KV cache, and its own plan sets the next check time.</p>
+  <h3>Is Foresight fast enough for real time?</h3>
+  <p>Yes. On one GH200 shared by both twins, Foresight uses 0.67 s of computation per second of video. Letting the model choose its own next check and FPS cuts compute 2.5&times; versus a fixed 1&nbsp;s / 1&nbsp;FPS schedule (1.70 s per video second) while improving joint F1 from 24.63 to 27.14.</p>
   <h3>Can an offline VLM become a proactive streaming assistant without training?</h3>
   <p>Yes, that is Foresight&#x27;s claim: streaming VLMs already anticipate the near future, and Foresight turns that into planned, asynchronous computation without any training.</p>
   <h3>What are the limitations?</h3>
@@ -492,7 +552,7 @@ const OMNI={cols:['Event-Alert','Target-Ground','State-Monitor','Snap.-Count','C
  ['Dispider†','7B',[2.3,0.0,0.0,0.0,8.5,0.3,4.5,0.1,9.7,2.8]],
  ['StreamAgent','8B',[6.8,1.4,4.0,1.9,11.3,0.9,3.7,8.1,7.1,5.0]],
  ['QueryStream','8B',[8.2,1.4,3.1,1.0,17.6,6.6,7.2,7.1,8.3,6.7]],
- ['Foresight','8B',[44.7,17.9,16.4,19.1,33.8,16.3,11.5,29.2,18.5,23.0]]]};
+ ['Foresight','8B',[48.73,21.53,20.53,24.10,37.92,20.88,14.42,32.94,23.21,27.14],2]]};
 
 const SB={cols:['RTVU','Omni-Source','Contextual','Overall'],extra:'FPS',rows:[
  ['VideoLLM-Online','2',[35.99,28.45,26.55,32.48]],
@@ -507,7 +567,7 @@ const SB={cols:['RTVU','Omni-Source','Contextual','Overall'],extra:'FPS',rows:[
  ['StreamBridge, Qwen2-VL + Stream-IT','1',[77.04,24.10,32.55,55.39]],
  ['StreamForest‡','1',[77.14,38.05,36.34,60.80]],
  ['MiniCPM-o 4.5','–',[78.20,42.10,44.50,62.70]],
- ['Foresight','adaptive',[79.30,48.70,43.80,66.00]]]};
+ ['Foresight','adaptive',[79.30,48.70,44.50,64.77]]]};
 
 const OVO={cols:['Real-Time','Backward','Forward','Overall'],extra:'Frames',rows:[
  ['Human','native',[93.20,92.30,92.90,92.80]],
@@ -520,7 +580,7 @@ const OVO={cols:['Real-Time','Backward','Forward','Overall'],extra:'Frames',rows
  ['Qwen3-VL-8B-Instruct*','–',[61.60,41.00,37.70,46.80]],
  ['MiniCPM-o 4.5','1 fps',[67.30,55.90,55.90,59.70]],
  ['StreamBridge, Qwen2-VL-7B + Stream-IT','1 fps',[71.30,68.05,48.36,62.57]],
- ['Foresight','adaptive',[75.02,55.10,56.37,62.16]]]};
+ ['Foresight','adaptive',[75.32,55.17,56.37,62.29]]]};
 
 const color=(name,i)=>name==='Foresight'?GREEN:PALETTE[i%PALETTE.length];
 
@@ -528,7 +588,7 @@ const color=(name,i)=>name==='Foresight'?GREEN:PALETTE[i%PALETTE.length];
 const omniChart=new Chart(document.getElementById('omniChart'),{
   type:'bar',
   data:{labels:OMNI.cols,datasets:OMNI.rows.map((r,i)=>({label:`${r[0]} (${r[1]})`,data:r[2],backgroundColor:color(r[0],i),borderRadius:3,hidden:!['MMDuet2','MiniCPM-o 4.5','QueryStream','Foresight'].includes(r[0])}))},
-  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw.toFixed(1)}`}}},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw}`}}},
     scales:{y:{beginAtZero:true,title:{display:true,text:'Joint F1 (%)'}}}}
 });
 const tg=document.getElementById('omni-toggles');
@@ -556,8 +616,9 @@ overallChart('ovoChart',OVO,'Overall accuracy (%)');
 function buildTable(id,D,extra){
   const t=document.getElementById(id);
   const head=['Method',extra,...D.cols];
-  let rows=D.rows.map(r=>[r[0],r[1],...r[2]]);
-  const ranked=D.cols.map((_,j)=>{const v=D.rows.filter(r=>r[0]!=='Human').map(r=>r[2][j]);const u=[...new Set(v)].sort((a,b)=>b-a);return [u[0],u[1]];});
+  const defDec=id==='omni-table'?1:2;
+  let rows=D.rows.map(r=>{const a=[r[0],r[1],...r[2]];a.dec=r[3]??defDec;return a;});
+  const ranked=D.cols.map((_,j)=>{const v=D.rows.filter(r=>r[0]!=='Human').map(r=>r[2][j]).sort((a,b)=>b-a);return [v[0],v[1]!==v[0]?v[1]:null];});
   let sortCol=-1,asc=false;
   function render(){
     t.innerHTML='';
@@ -567,7 +628,7 @@ function buildTable(id,D,extra){
     t.append(tr);
     rows.forEach(r=>{const row=document.createElement('tr');if(r[0]==='Foresight')row.className='ours';
       r.forEach((v,i)=>{const td=document.createElement('td');
-        if(typeof v==='number'){td.textContent=v.toFixed(id==='omni-table'?1:2);
+        if(typeof v==='number'){td.textContent=v.toFixed(r.dec);
           if(r[0]!=='Human'){const [b,s]=ranked[i-2];if(v===b)td.classList.add('best');else if(v===s)td.classList.add('second');}}
         else td.textContent=v;row.append(td);});
       t.append(row);});
@@ -578,6 +639,18 @@ buildTable('omni-table',OMNI,'Params');
 buildTable('sb-table',SB,SB.extra);
 buildTable('ovo-table',OVO,OVO.extra);
 
+// ---------- efficiency charts ----------
+new Chart(document.getElementById('costChart'),{type:'bar',
+  data:{labels:['Fixed schedule / FPS','Foresight'],datasets:[{data:[1.70,0.67],backgroundColor:['#94a3b8',GREEN],borderRadius:6}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw} s compute / video s`}}},
+    scales:{x:{beginAtZero:true,max:2,title:{display:true,text:'Compute seconds per video second'}}}},
+  plugins:[{id:'rt',afterDraw(ch){const x=ch.scales.x.getPixelForValue(1),a=ch.chartArea,g=ch.ctx;g.save();g.setLineDash([5,4]);g.strokeStyle='#1d1d1f';g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();g.setLineDash([]);g.fillStyle='#5f6368';g.font='12px Inter';g.fillText('real time',x+5,a.bottom-6);g.restore();}}]});
+new Chart(document.getElementById('nextChart'),{type:'bar',
+  data:{labels:['0–1 s','1–3 s','3–10 s','10–30 s','> 30 s','no event'],
+    datasets:[['1 s',[79,64,29,9,6,2],'#14532d'],['2 s',[13,26,36,16,9,7],'#1f9d55'],['4 s',[7,8,25,34,27,27],'#86efac'],['8 s',[1,2,10,41,58,64],'#d1d5db']]
+      .map(([l,d,c])=>({label:'next check in '+l,data:d,backgroundColor:c}))},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw}%`}}},
+    scales:{x:{stacked:true,title:{display:true,text:'Time until the next annotated event'}},y:{stacked:true,max:100,title:{display:true,text:'Share of checks (%)'}}}}});
 
 // ---------- Figure 1: teaser animation ----------
 (function(){
@@ -586,12 +659,15 @@ buildTable('ovo-table',OVO,OVO.extra);
   new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){play();o.disconnect();}},{threshold:.4}).observe(el);
 })();
 
-// ---------- Figure 2: architecture data/control flow ----------
+// ---------- Figure 2: architecture, two concurrent loops ----------
+// Loop 1 (never stops): frames -> Vision Gate -> Vision Encoder -> Ingest LLM -> KV cache.
+// Loop 2 (on its own schedule): Think wakes when the last plan said so, reads a KV snapshot,
+// writes a plan, and the Live Executor applies it (control lines) and may emit the answer.
 (function(){
   const NS='http://www.w3.org/2000/svg';
-  const DATA='#111', CTRL='#4caf50';
+  const AMBER='#f59e0b', CTRL='#4caf50', SNAP='#2563eb', DROP='#9aa0a6';
   const P={ // coordinates in the 1761x850 figure space
-    frames:'M395,302 L575,302',
+    src2gate:'M395,302 L482,302', gate2enc:'M482,302 L575,302',
     task:'M250,512 L250,655 Q250,668 265,668 L800,668',
     enc2ing:'M658,365 L658,655 Q658,668 672,668 L800,668',
     ing2kv:'M862,605 L862,482',
@@ -608,55 +684,106 @@ buildTable('ovo-table',OVO,OVO.extra);
     gate:[470,218,24,150], enc:[575,245,168,118], kv:[818,442,140,44], ingest:[806,612,166,112],
     think:[806,245,160,118], plan:[1025,245,172,118], exec:[525,70,715,100], resp:[1355,630,250,80]
   };
-  // timeline (seconds, 9s loop): [path, start, duration, color]
-  const T=[
-    ['frames',0,1.1,DATA],['task',0,1.6,DATA],
-    ['enc2ing',1.1,1.3,DATA],
-    ['ing2kv',2.4,.7,DATA],
-    ['kv2think',3.1,.7,DATA],
-    ['think2plan',3.8,.6,DATA],
-    ['plan2exec',4.4,.6,DATA],
-    ['cGate',5.0,1.0,CTRL],['cEnc',5.0,.6,CTRL],['cThink',5.0,.6,CTRL],['cKV',5.0,1.1,CTRL],
-    ['exec2resp',6.2,1.4,DATA]
+  // The Think LLM's own schedule: each plan sets when it wakes next (Delta, seconds).
+  const PLANS=[
+    {say:'no change', dt:4, ctrl:['cThink']},
+    {say:'shot developing: FPS 1→8, keep +goalkeeper +net', dt:2, ctrl:['cGate','cEnc','cThink'], fps:8},
+    {say:'compact the KV cache', dt:2, ctrl:['cKV','cThink']},
+    {say:'evidence sufficient → answer; FPS 8→1, drop goalkeeper + net', dt:4, ctrl:['cGate','cEnc','cThink'], fps:1, answer:true}
   ];
-  const H=[['gate',0.7,1.2],['enc',1.0,1.4],['ingest',2.2,1.0],['kv',2.9,1.0],['think',3.6,1.0],['plan',4.3,.8],['exec',4.9,1.3],['gate',5.8,.8],['enc',5.5,.8],['resp',7.4,1.4]];
-  const S=[[0,'1 · Frames pass the Vision Gate and are encoded'],[2.2,'2 · Ingest LLM appends them to the shared KV cache'],[3.1,'3 · Think LLM reads a cache snapshot'],[3.8,'4 · Think LLM writes a plan'],[4.4,'5 · Live Executor applies the plan (control lines)'],[6.2,'6 · Evidence is sufficient: the answer is emitted']];
-  const LOOP=9;
+  const FIRST_CHECK=1.5, FRAME_EVERY=0.28; // a new video frame arrives every 0.28 s
   const svg=document.querySelector('#archAnim svg');
   const gB=svg.querySelector('#boxes'),gP=svg.querySelector('#paths'),gD=svg.querySelector('#dots');
   const paths={};
   for(const k in P){const p=document.createElementNS(NS,'path');p.setAttribute('d',P[k]);p.setAttribute('fill','none');gP.append(p);paths[k]=p;}
-  const boxes={};
+  const boxes={},glow={};
   for(const k in B){const [x,y,w,h]=B[k];const r=document.createElementNS(NS,'rect');
-    Object.entries({x,y,width:w,height:h,rx:14,fill:'none',stroke:'#1f9d55','stroke-width':5,opacity:0}).forEach(([a,v])=>r.setAttribute(a,v));gB.append(r);boxes[k]=r;}
-  const dots=T.map(([k,,,c])=>{const g=document.createElementNS(NS,'g');
-    const halo=document.createElementNS(NS,'circle');halo.setAttribute('r',14);halo.setAttribute('fill',c===CTRL?'#7ee07f':'#f59e0b');halo.setAttribute('filter','url(#glow)');
-    const d=document.createElementNS(NS,'circle');d.setAttribute('r',8);d.setAttribute('fill',c===CTRL?CTRL:'#f59e0b');d.setAttribute('stroke','#fff');d.setAttribute('stroke-width',2.5);
-    g.append(halo,d);g.style.opacity=0;gD.append(g);return g;});
-  const stage=document.getElementById('archStage');
-  let t0=null,paused=false,pauseAt=0,visible=false;
+    Object.entries({x,y,width:w,height:h,rx:14,fill:'none',stroke:'#1f9d55','stroke-width':5,opacity:0}).forEach(([a,v])=>r.setAttribute(a,v));gB.append(r);boxes[k]=r;glow[k]=0;}
+  const flash=(k,v=1)=>{glow[k]=Math.max(glow[k],v);};
+  const ingestPill=document.getElementById('archIngest'), thinkPill=document.getElementById('archThink');
+
+  let parts=[];
+  function spawn(segs,color,r=8){ // segs: [[pathKey,duration,onArrive?]...]
+    const g=document.createElementNS(NS,'g');
+    const halo=document.createElementNS(NS,'circle');halo.setAttribute('r',r+6);halo.setAttribute('fill',color);halo.setAttribute('opacity',.45);halo.setAttribute('filter','url(#glow)');
+    const d=document.createElementNS(NS,'circle');d.setAttribute('r',r);d.setAttribute('fill',color);d.setAttribute('stroke','#fff');d.setAttribute('stroke-width',2.5);
+    g.append(halo,d);g.style.opacity=0;gD.append(g);
+    const pt={g,d,halo,segs,i:0,u:0,dying:-1};parts.push(pt);return pt;
+  }
   const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+
+  // ---- simulation state ----
+  let T,fps,nextFrame,frameNo,nextCheck,planIdx,phase,taskSent,lastSay,lastDt;
+  function reset(){T=0;fps=1;nextFrame=0;frameNo=0;nextCheck=FIRST_CHECK;planIdx=0;phase='sleep';taskSent=false;lastSay='';
+    parts.forEach(p=>p.g.remove());parts=[];}
+  reset();
+
+  function newFrame(){
+    // at 1 FPS the gate admits one frame in four; at 8 FPS it admits every frame
+    const admit=fps===8||frameNo%4===0; frameNo++;
+    const p=spawn([['src2gate',.5,()=>{flash('gate',.7);
+      if(!admit){p.dying=0;p.d.setAttribute('fill',DROP);p.halo.setAttribute('fill',DROP);}}]],AMBER,7);
+    if(admit) p.segs.push(['gate2enc',.45,()=>flash('enc',.8)],['enc2ing',1.1,()=>flash('ingest',.9)],['ing2kv',.5,()=>flash('kv',.8)]);
+  }
+  function runCheck(){
+    const plan=PLANS[planIdx%PLANS.length]; planIdx++;
+    phase='snap'; setThink('Think wakes on schedule → reads a snapshot of the KV cache');
+    spawn([['kv2think',.5,()=>{flash('think');phase='think';setThink('Think plans (Ingest keeps writing meanwhile)');}],
+           ['think2plan',.9,()=>{flash('plan');setThink('Plan: '+plan.say+' · next check in '+plan.dt+' s');lastSay=plan.say;lastDt=plan.dt;}],
+           ['plan2exec',.45,()=>{flash('exec');phase='apply';
+              plan.ctrl.forEach(c=>spawn([[c,c==='cKV'?1.0:(c==='cGate'?.9:.55),()=>{
+                if(c==='cGate'){flash('gate');if(plan.fps)fps=plan.fps;}
+                if(c==='cEnc')flash('enc'); if(c==='cKV')flash('kv');
+                if(c==='cThink'){flash('think',.6);phase='sleep';nextCheck=T+plan.dt;}
+              }]],CTRL,7));
+              if(plan.answer)spawn([['exec2resp',1.3,()=>flash('resp',1)]],AMBER);
+           }]],SNAP,8);
+  }
+  function setThink(t){if(thinkPill.textContent!==t)thinkPill.textContent=t;}
+
+  function step(dt){
+    T+=dt;
+    if(!taskSent){taskSent=true;spawn([['task',1.6,()=>flash('ingest')]],AMBER,8);}
+    while(T>=nextFrame){newFrame();nextFrame+=FRAME_EVERY;}
+    if(phase==='sleep'&&T>=nextCheck)runCheck();
+    if(phase==='sleep'){const left=Math.max(0,nextCheck-T);
+      setThink(`Think idle · next check in ${left.toFixed(1)} s`+(lastSay?` (Δ = ${lastDt} s, chosen by its last plan)`:' (initial Δ)'));}
+    // move particles
+    const cur=parts;parts=[]; // particles spawned by callbacks land in the fresh array
+    const kept=cur.filter(p=>{
+      if(p.dying>=0){p.dying+=dt;const a=Math.max(0,1-p.dying/.45);p.g.style.opacity=a;
+        p.g.setAttribute('transform',p.g.getAttribute('transform').replace(/ scale\(.*\)/,'')+` scale(${1+p.dying*1.2})`);
+        if(a<=0){p.g.remove();return false;}return true;}
+      const [k,du,cb]=p.segs[p.i]; p.u+=dt/du;
+      if(p.u>=1){cb&&cb();p.i++;p.u=0;
+        if(p.dying>=0)return true;
+        if(p.i>=p.segs.length){p.g.remove();return false;}}
+      const [k2]=p.segs[p.i];const path=paths[k2],pt=path.getPointAtLength(ease(Math.min(p.u,1))*path.getTotalLength());
+      p.g.setAttribute('transform',`translate(${pt.x},${pt.y})`);
+      const first=p.i===0&&p.u<.15,last=p.i===p.segs.length-1&&p.u>.85;
+      p.g.style.opacity=first?p.u/.15:(last?(1-p.u)/.15:1);
+      return true;});
+    parts=kept.concat(parts);
+    // boxes: Ingest is always lit (it never stops); others glow when touched
+    for(const k in boxes){glow[k]=Math.max(0,glow[k]-dt*1.6);
+      let o=glow[k]; if(k==='ingest')o=Math.max(o,.45+.15*Math.sin(T*6));
+      if(k==='think'&&(phase==='think'))o=1;
+      boxes[k].setAttribute('opacity',o.toFixed(2));}
+    const ing=`Ingest · always on · Gate at ${fps} FPS (${fps===8?'every frame admitted':'3 of 4 frames dropped'})`;
+    if(ingestPill.textContent!==ing)ingestPill.textContent=ing;
+  }
+
+  let last=null,paused=false,visible=false;
   function frame(ts){
-    if(t0===null)t0=ts;
-    if(!paused&&visible){
-      const t=((ts-t0)/1000)%LOOP;
-      T.forEach(([k,st,du],i)=>{const u=(t-st)/du;const g=dots[i];
-        if(u<0||u>1){g.style.opacity=0;return;}
-        const p=paths[k],L=p.getTotalLength(),pt=p.getPointAtLength(ease(u)*L);
-        g.setAttribute('transform',`translate(${pt.x},${pt.y})`);g.style.opacity=u<.08?u/.08:(u>.92?(1-u)/.08:1);});
-      for(const k in boxes)boxes[k].setAttribute('opacity',0);
-      H.forEach(([k,st,du])=>{const u=(t-st)/du;if(u>=0&&u<=1)boxes[k].setAttribute('opacity',Math.sin(Math.PI*u).toFixed(2));});
-      let label=S[0][1];S.forEach(([st,l])=>{if(t>=st)label=l;});
-      if(stage.textContent!==label)stage.textContent=label;
-    }
+    const dt=last===null?0:Math.min((ts-last)/1000,.1);last=ts;
+    if(!paused&&visible)step(dt);
     requestAnimationFrame(frame);
   }
   const btn=document.getElementById('archToggle');
-  btn.onclick=()=>{paused=!paused;
-    if(paused){pauseAt=performance.now();btn.innerHTML='&#9654; Play';}
-    else{t0+=performance.now()-pauseAt;btn.innerHTML='&#10073;&#10073; Pause';}};
+  btn.onclick=()=>{paused=!paused;btn.innerHTML=paused?'&#9654; Play':'&#10073;&#10073; Pause';};
   new IntersectionObserver(e=>{visible=e[0].isIntersecting;},{threshold:.2}).observe(document.getElementById('archAnim'));
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(frame);
+  else{ingestPill.textContent='Ingest · always on';thinkPill.textContent='Think · wakes on its own schedule';}
 })();
 
 
@@ -665,7 +792,7 @@ buildTable('ovo-table',OVO,OVO.extra);
   const el=document.getElementById('streamAnim');
   const dim=el.querySelector('.dim'),ph=el.querySelector('.playhead'),cap=el.querySelector('.s-cap');
   const X0=10.5,X1=97,DUR=14,HOLD=2.5; // timeline spans x=10.5%..97% of the figure
-  const EV=[[10.5,'Plan: sample 1 fps, keep player + ball',''],
+  const EV=[[10.5,'Plan: sample 1 fps, keep player + ball tokens',''],
     [32.3,'Scheduled check: no change',''],
     [53.9,'Shot developing: raise to 8 fps, add goalkeeper + net',''],
     [61.1,'Plan compacts the KV cache',''],

@@ -2,7 +2,7 @@
 
 > Foresight is a training-free method that makes streaming vision-language models (streaming VLMs / streaming video LLMs) proactive and asynchronous. Two Siamese copies of one frozen VLM share weights, input encoders and a KV cache: an Ingest LLM keeps reading the video stream while a Think LLM runs ahead, anticipates what will happen, and plans when to reason next, what to check, and how densely to sample frames. It achieves the best mean joint F1 (27.14) on OmniPro Online without any training or calibration, and runs faster than real time (0.67 s of compute per second of video).
 
-Authors: Ashok Prasad Neupane* (Independent Researcher), Dipan Bartaula* (NAAMII), Ankit Belbase, Saugat Adhikari, Samip Ghimire, Saroj Poudel (Independent Researchers), Binod Bhattarai (NAAMII; University College London; University of Aberdeen), Danda Pani Paudel (NAAMII; INSAIT, Sofia University). *Equal contribution. Corresponding author: Ashok Prasad Neupane.
+Authors: Ashok Prasad Neupane* (NAAMII), Dipan Bartaula* (NAAMII), Ankit Belbase, Saugat Adhikari, Samip Ghimire, Saroj Poudel (Independent Researchers), Binod Bhattarai (NAAMII; University College London; University of Aberdeen), Danda Pani Paudel (NAAMII; INSAIT, Sofia University). *Equal contribution. Corresponding author: Ashok Prasad Neupane.
 
 ## Links
 

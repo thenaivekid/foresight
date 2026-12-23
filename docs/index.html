@@ -187,14 +187,7 @@ pre{background:#f6f8fa;border:1px solid var(--border);border-radius:10px;padding
 @media(prefers-reduced-motion:reduce){.ring{display:none}.tag{opacity:1}}
 .replay{position:absolute;right:10px;bottom:10px;font:inherit;font-size:.8rem;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.92);cursor:pointer}
 #archAnim svg{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1761/850;pointer-events:none}
-.arch-status{display:flex;flex-direction:column;gap:6px;align-items:flex-start;margin-top:8px;padding-right:100px;min-height:62px}
-.arch-status .pill{font-size:.82rem;font-weight:600;padding:5px 12px;border-radius:999px;color:#fff;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.arch-status .ingest{background:#b45309;display:inline-flex;align-items:center;gap:7px}
-.arch-status .think{background:#1d4ed8}
-.arch-status .live{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1s infinite}
-@keyframes blink{50%{opacity:.25}}
-@media(max-width:760px){.arch-status .pill{white-space:normal;font-size:.72rem}}
-#streamAnim{padding-bottom:44px}
+@media(max-width:760px){#streamAnim{padding-bottom:44px}
 #streamAnim .dim{position:absolute;top:0;bottom:44px;right:0;background:rgba(255,255,255,.62);pointer-events:none}
 #streamAnim .playhead{position:absolute;top:4%;bottom:calc(44px + 10%);width:3px;margin-left:-1.5px;background:#1f9d55;box-shadow:0 0 10px #1f9d55;pointer-events:none}
 #streamAnim .s-cap{position:absolute;bottom:8px;transform:translateX(-50%);background:rgba(29,29,31,.9);color:#fff;font-size:.82rem;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap;pointer-events:none}
@@ -383,10 +376,6 @@ footer a{color:var(--muted)}
         <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>
         <g id="boxes"></g><g id="paths"></g><g id="dots"></g>
       </svg>
-      <div class="arch-status">
-        <span class="pill ingest"><i class="live"></i><span id="archIngest">Ingest · always on</span></span>
-        <span class="pill think" id="archThink">Think · wakes on its own schedule</span>
-      </div>
       <button class="replay" id="archToggle" aria-label="Pause animation">&#10073;&#10073; Pause</button>
     </div>
     <figcaption><b>Foresight overview.</b> One frozen VLM runs as two twins over a shared KV cache C<sub>t</sub>. The <i>Ingest LLM</i> (perception) appends every frame admitted by the Vision Gate to C<sub>t</sub> and never stops. When a check is due, the <i>Think LLM</i> (planning) reads a snapshot of C<sub>t</sub> and writes a plan &pi;<sub>t</sub> = (s<sub>t</sub>, u<sub>t</sub>): an evidence state s<sub>t</sub> and a control update u<sub>t</sub>. The <i>Live Executor</i> applies u<sub>t</sub> along the green control lines and emits the answer once the evidence is sufficient. <i>Animation:</i> amber dots are video frames that flow into the Ingest LLM without ever stopping (grey ones are dropped at the gate); blue is the Think LLM reading a cache snapshot when its own schedule says so; green is the plan being applied, e.g. raising the gate from 1 to 8&nbsp;FPS, compacting the cache, and setting the next wake-up time &Delta;.</figcaption>
@@ -702,7 +691,6 @@ new Chart(document.getElementById('nextChart'),{type:'bar',
   for(const k in B){const [x,y,w,h]=B[k];const r=document.createElementNS(NS,'rect');
     Object.entries({x,y,width:w,height:h,rx:14,fill:'none',stroke:'#1f9d55','stroke-width':5,opacity:0}).forEach(([a,v])=>r.setAttribute(a,v));gB.append(r);boxes[k]=r;glow[k]=0;}
   const flash=(k,v=1)=>{glow[k]=Math.max(glow[k],v);};
-  const ingestPill=document.getElementById('archIngest'), thinkPill=document.getElementById('archThink');
 
   let parts=[];
   function spawn(segs,color,r=8){ // segs: [[pathKey,duration,onArrive?]...]
@@ -729,9 +717,9 @@ new Chart(document.getElementById('nextChart'),{type:'bar',
   }
   function runCheck(){
     const plan=PLANS[planIdx%PLANS.length]; planIdx++;
-    phase='snap'; setThink('Think wakes on schedule → reads a snapshot of the KV cache');
-    spawn([['kv2think',.5,()=>{flash('think');phase='think';setThink('Think plans (Ingest keeps writing meanwhile)');}],
-           ['think2plan',.9,()=>{flash('plan');setThink('Plan: '+plan.say+' · next check in '+plan.dt+' s');lastSay=plan.say;lastDt=plan.dt;}],
+    phase='snap'; 
+    spawn([['kv2think',.5,()=>{flash('think');phase='think';}],
+           ['think2plan',.9,()=>{flash('plan');lastSay=plan.say;lastDt=plan.dt;}],
            ['plan2exec',.45,()=>{flash('exec');phase='apply';
               plan.ctrl.forEach(c=>spawn([[c,c==='cKV'?1.0:(c==='cGate'?.9:.55),()=>{
                 if(c==='cGate'){flash('gate');if(plan.fps)fps=plan.fps;}
@@ -741,15 +729,12 @@ new Chart(document.getElementById('nextChart'),{type:'bar',
               if(plan.answer)spawn([['exec2resp',1.3,()=>flash('resp',1)]],AMBER);
            }]],SNAP,8);
   }
-  function setThink(t){if(thinkPill.textContent!==t)thinkPill.textContent=t;}
 
   function step(dt){
     T+=dt;
     if(!taskSent){taskSent=true;spawn([['task',1.6,()=>flash('ingest')]],AMBER,8);}
     while(T>=nextFrame){newFrame();nextFrame+=FRAME_EVERY;}
     if(phase==='sleep'&&T>=nextCheck)runCheck();
-    if(phase==='sleep'){const left=Math.max(0,nextCheck-T);
-      setThink(`Think idle · next check in ${left.toFixed(1)} s`+(lastSay?` (Δ = ${lastDt} s, chosen by its last plan)`:' (initial Δ)'));}
     // move particles
     const cur=parts;parts=[]; // particles spawned by callbacks land in the fresh array
     const kept=cur.filter(p=>{
@@ -771,8 +756,6 @@ new Chart(document.getElementById('nextChart'),{type:'bar',
       let o=glow[k]; if(k==='ingest')o=Math.max(o,.45+.15*Math.sin(T*6));
       if(k==='think'&&(phase==='think'))o=1;
       boxes[k].setAttribute('opacity',o.toFixed(2));}
-    const ing=`Ingest · always on · Gate at ${fps} FPS (${fps===8?'every frame admitted':'3 of 4 frames dropped'})`;
-    if(ingestPill.textContent!==ing)ingestPill.textContent=ing;
   }
 
   let last=null,paused=false,visible=false;
@@ -785,7 +768,6 @@ new Chart(document.getElementById('nextChart'),{type:'bar',
   btn.onclick=()=>{paused=!paused;btn.innerHTML=paused?'&#9654; Play':'&#10073;&#10073; Pause';};
   new IntersectionObserver(e=>{visible=e[0].isIntersecting;},{threshold:.2}).observe(document.getElementById('archAnim'));
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(frame);
-  else{ingestPill.textContent='Ingest · always on';thinkPill.textContent='Think · wakes on its own schedule';}
 })();
 
 

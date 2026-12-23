@@ -1,0 +1,266 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\paragraph{Evaluation objectives.}
+We evaluate whether \textsc{Foresight} can turn a frozen VLM into an effective
+proactive streaming system without additional training. The experiments test
+autonomous response timing, general streaming understanding, reasoning when
+evidence arrives later, and the contribution of the controller and input
+processing. Together, they assess both response quality and the effectiveness
+of anticipation as a mechanism for controlling future inference.
+
+\subsection{Implementation Details}
+\label{sec:experimental_setup}
+
+
+
+\textbf{Model.}
+\textsc{Foresight} wraps a single off-the-shelf VLM,
+Qwen3-VL-8B~\citep{bai2025qwen3vl}, whose weights stay frozen for every experiment.
+
+\rev{We use Qwen3-VL's standard video-input pipeline.} Consecutive admitted frames
+are grouped into clips of two frames, resized using the model's native video
+preprocessing, and passed to its vision encoder as video inputs rather than as
+independent images. The resulting visual tokens are ingested with their video
+timestamps, while the system instruction, task specification, and other text
+inputs are tokenized and supplied directly to the language model. The system
+instruction and task specification are prefilled once at the start of each
+stream. We compare this two-frame video input with individually encoded image
+frames in the input-processing ablation in Table~\ref{tab:plan_ablation}.
+
+Plan fields persist in a standing controller state $U$, updated by
+\begin{equation}
+    U \leftarrow \operatorname{merge}(U,u_t).
+    \label{eq:control_merge}
+\end{equation}
+Here, $u_t$ contains only the plan fields generated or changed at the current
+step. The merge overwrites the corresponding fields in $U$ and retains the
+previous values of all omitted fields. A setting such as the frame rate or the
+open question therefore remains active until a later plan explicitly changes
+it. Evidence and response fields are not persisted through this merge; they
+are recomputed from the current stream state at each planning step. How the
+\rev{plan is decoded and responses are gated is described below.}
+
+
+
+\textbf{Plan Decoding.}
+Configuration fields of the plan, such as when to check next and which
+question to revisit, are decoded autoregressively. Boolean decisions are
+not decoded as text: at the field's position we read the logits of the
+\texttt{yes} and \texttt{no} tokens and use their relative ratio,
+$p = e^{z_{\text{yes}}}/(e^{z_{\text{yes}}} + e^{z_{\text{no}}})$, as a
+probe that triggers a response when an event of relevance occurs. The
+first planning step decodes the full plan; each later step decodes only
+a diff against the current plan, rewriting the fields that change and
+keeping the rest, which keeps plan updates light throughout the stream.
+\rev{We use the backbone's default generation configuration and native input preprocessing without additional decoding or preprocessing overrides.}
+
+\textbf{Live Executor.}
+The live executor takes each decoded plan and reconfigures the system
+at that moment. Its execution code receives the plan values as
+arguments, for example when the planner should wake next, which question
+it should revisit, and, when adaptive sampling is enabled, how densely
+the stream is sampled, and applies
+them to the running pipeline. The configuration is therefore dynamic: it
+changes as the video progresses and each new plan arrives.
+
+\textbf{Pruning.}
+\rev{For each frame, an additional frozen CLIP ViT-L/14 model produces a $16\times16$ grid of patch features in CLIP's joint image--text space. The plan's Keep and Ignore class names are encoded with CLIP's text encoder and cached until the plan changes. Each patch is scored by its highest cosine similarity to a Keep class minus 0.5 times its highest similarity to an Ignore class. The score map is bilinearly resampled to Qwen3-VL's visual-token grid; the top 70\% of tokens are retained before they enter the KV cache. CLIP has 0.43B parameters and costs about 17\,ms per frame on one GH200.}
+
+\textbf{\rev{Calibration-Free Proactive Response Triggering.}}
+\rev{Initially, we experimented with threshold fitting which was motivated by different probability levels of the event-sufficiency score across tasks. Further analysis showed that this behavior was induced by task-specific in-context examples, consistent with the probability biases studied by \citet{zhao2021calibrate}. Removing only these examples enables a fixed evidence threshold $p_{\mathrm{hit}}\geq0.5$ shared across all nine tasks, without fitting to benchmark data. Hysteresis, re-arming, debounce, and optional-control thresholding are optional extensions and are not used by the calibration-free configuration. All \textsc{Foresight} results use the full evaluation sets.}
+
+
+\textbf{\rev{Cache management and scheduling.}}
+\rev{Our implementation copies the shared KV cache for each Think snapshot. The KV-cache budget is 12,000 tokens. When the cache exceeds 8,000 tokens and $p_{\mathrm{compact}}>0.5$, compaction targets 4,000 tokens, preserving the instruction prefix and tokens from the last six frames while uniformly subsampling older KV entries. In the current design, Ingest cannot trigger an earlier check while Think waits; the allowed next-check intervals are 1, 2, 4, and 8\,s. Appendix~\ref{app:controller_config} gives further cache details.}
+
+\textbf{Compute.}
+\rev{Experiments use NVIDIA GH200 Grace Hopper GPUs. Each profiled stream runs on one GH200 shared by both twins, with a peak memory of 65\,GB including the full KV cache.}
+
+\subsection{Benchmarks}
+We evaluate \textsc{Foresight} on three streaming benchmarks: OmniPro
+\citep{zhao2026omnipro} for proactive responding, and StreamingBench
+\citep{lin2024streaming} and OVO-Bench \citep{niu2025ovobench} for
+general streaming video understanding.
+
+
+
+\textbf{OmniPro Online Mode.}
+In the Online mode, the task is given once at the start and the system
+must decide for itself when to respond. A response counts only if it is
+correct and arrives within $\pm 3$\,s of the annotated event, and we
+report joint F1 over nine task types under the official protocol
+(Table~\ref{tab:omnipro_online}). Since our backbone takes video only,
+we use the subset of OmniPro that does not need audio. \textsc{Foresight}
+\rev{reaches macro Time F1 of 46.85, content accuracy of 59.24, and Joint F1 of 27.14 on the same 932 samples (699 source videos). The standard deviation of Joint F1 across three end-to-end runs is 1.06 points. The task counts and calibration diagnostic with in task specific context learning examples in the prompts included are in}
+Appendix~\ref{app:calibration_diagnostic}, and
+Figure~\ref{fig:teaser} (right) plots joint F1 against the real-time
+factor (compute time per second of video).
+
+\textbf{StreamingBench. }
+\label{sec:streamingbench}
+StreamingBench tests whether the same controller helps beyond proactive
+tasks. Its 18 tasks fall into three groups: what is on screen now
+(Real-Time Visual Understanding, RTVU), how sound and vision fit
+together (Omni-Source), and what depends on earlier parts of the stream
+(Contextual). Table~\ref{tab:streamingbench_full} summarizes the results,
+and per-task results are in Appendix~\ref{app:streamingbench_breakdown}.
+
+\textbf{\rev{OVO-Bench.}} OVO-Bench groups its twelve tasks by where the evidence lies: on screen
+now (Real-Time), earlier in the video (Backward), or still to come
+(Forward). Table~\ref{tab:ovo_full} summarizes the results. \rev{Per-task details are in} Appendix~\ref{app:ovo_breakdown}.
+
+\textbf{Ablations.}
+Table~\ref{tab:plan_ablation} studies the effect of the control interface.
+\rev{Each row changes one component while retaining the frozen backbone, prompts, and evaluation protocol. The input-processing ablation replaces two-frame clips with individually encoded frames.}
+\rev{Removed fields retain their defaults: without Next Check, Think uses the fixed interval $\Delta_0$; without Next Question, it uses the original task instruction.}
+\rev{The fixed-schedule baseline requests a check every 1\,s and samples at a constant 1\,FPS. The response-gate configuration is kept unchanged across field ablations.}
+
+
+
+
+
+
+
+\begin{table}[H]
+\caption{\textbf{OmniPro Online Mode, joint F1 (\%)} on the subset that does not need audio. Bold is best, underline second best. \rev{Calibration-free \textsc{Foresight} and the baselines use the same 932 samples.}}
+\label{tab:omnipro_online}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{llcccccccccc}
+\toprule
+& & \multicolumn{4}{c}{\textbf{Perception}} &
+\multicolumn{3}{c}{\textbf{Comprehension}} &
+\multicolumn{2}{c}{\textbf{Reasoning}} & \\
+\cmidrule(lr){3-6} \cmidrule(lr){7-9} \cmidrule(lr){10-11}
+\multirow{2}{*}{\textbf{Model}} & \multirow{2}{*}{\textbf{Params}} &
+Event- & Target- & State- & Snap.- & Cond.- & Cum.- & Event- &
+Dedup.- & Step- & \multirow{2}{*}{\textbf{Mean}} \\
+& & Alert & Ground & Monitor & Count & Alert & Count & Narr. &
+Count & Inst. & \\
+\midrule
+LiveStar~\citep{yang2025livestar} & 8B & 9.7 & 0.8 & 0.0 & 0.0 & 14.7 & 0.0 & 1.6 & 0.0 & 6.0 & 3.6 \\
+MMDuet2~\citep{wang2026mmduet2} & 3B & 12.5 & 5.3 & \underline{14.9} & \underline{11.2} & 21.4 & 5.3 & 3.7 & \underline{12.7} & \underline{14.7} & 11.3 \\
+MiniCPM-o 4.5~\citep{cui2026minicpmo45realtimefullduplex} & 9B & \textbf{50.1} & \underline{12.6} & 9.8 & 8.0 & \underline{23.8} & \underline{9.0} & 3.0 & 3.8 & 1.4 & \underline{13.5} \\
+Dispider$^\dagger$~\citep{qian2025dispider} & 7B & 2.3 & 0.0 & 0.0 & 0.0 & 8.5 & 0.3 & 4.5 & 0.1 & 9.7 & 2.8 \\
+StreamAgent~\citep{yang2025streamagent} & 8B & 6.8 & 1.4 & 4.0 & 1.9 & 11.3 & 0.9 & 3.7 & 8.1 & 7.1 & 5.0 \\
+QueryStream~\citep{zhang2026querystream} & 8B & 8.2 & 1.4 & 3.1 & 1.0 & 17.6 & 6.6 & \underline{7.2} & 7.1 & 8.3 & 6.7 \\
+\midrule
+\rev{\textsc{Foresight}} & 8B & \rev{\underline{48.73}} & \rev{\textbf{21.53}} & \rev{\textbf{20.53}} & \rev{\textbf{24.10}} & \rev{\textbf{37.92}} & \rev{\textbf{20.88}} & \rev{\textbf{14.42}} & \rev{\textbf{32.94}} & \rev{\textbf{23.21}} & \rev{\textbf{27.14}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+
+
+\vspace{-3mm}
+\begin{table}[H]
+\caption{\textbf{StreamingBench, accuracy (\%).} Bold is best, underline second best.}
+\label{tab:streamingbench_full}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Method} & \textbf{FPS} & \textbf{RTVU $\uparrow$} &
+\textbf{Omni-Source $\uparrow$} & \textbf{Contextual $\uparrow$} &
+\textbf{Overall $\uparrow$} \\
+\midrule
+VideoLLM-Online~\citep{chen2024videollmonline} & 2 & 35.99 & 28.45 & 26.55 & 32.48 \\
+Flash-VStream~\citep{zhang2024flashvstream} & 1 & 23.23 & 26.00 & 24.12 & 24.04 \\
+Dispider~\citep{qian2025dispider} & 1 & 67.63 & 35.66 & 33.61 & 53.12 \\
+TimeChat-Online$^\ddagger$~\citep{yao2025timechatonline} & 1 & 75.36 & 36.96 & 35.63 & 58.11 \\
+StreamAgent~\citep{yang2025streamagent} & 1 & 74.28 & 36.26 & 34.62 & 57.02 \\
+Qwen3-VL-8B-Instruct$^\ast$~\citep{bai2025qwen3vl} & -- & 74.10 & 41.90 & 39.80 & 59.30 \\
+StreamBridge~\citep{wang2025streambridge}, LLaVA-OV & 1 & 68.39 & 26.60 & 31.74 & 50.96 \\
+\quad LLaVA-OV + Stream-IT & 1 & 70.92 & 26.30 & 29.21 & 51.73 \\
+StreamBridge~\citep{wang2025streambridge}, Qwen2-VL & 1 & 72.01 & 31.30 & 36.57 & 55.09 \\
+\quad Qwen2-VL + Stream-IT & 1 & 77.04 & 24.10 & 32.55 & 55.39 \\
+StreamForest$^\ddagger$~\citep{zeng2025streamforest} & 1 & 77.14 & 38.05 & 36.34 & 60.80 \\
+MiniCPM-o 4.5~\citep{cui2026minicpmo45realtimefullduplex} & -- & \underline{78.20} & \underline{42.10} & \textbf{44.50} & \underline{62.70} \\
+\midrule
+\textsc{Foresight} & adaptive & \textbf{79.30} & \textbf{48.70} & \rev{\textbf{44.50}} & \rev{\textbf{64.77}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+
+
+\begin{table}[H]
+\caption{\textbf{OVO-Bench, accuracy (\%).} Bold is best, underline second best.}
+\label{tab:ovo_full}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Method} & \textbf{Frames} & \textbf{Real-Time $\uparrow$} &
+\textbf{Backward $\uparrow$} & \textbf{Forward $\uparrow$} &
+\textbf{Overall $\uparrow$} \\
+\midrule
+Human & native & 93.20 & 92.30 & 92.90 & 92.80 \\
+Flash-VStream~\citep{zhang2024flashvstream} & 1 fps & 28.37 & 27.38 & 45.09 & 33.61 \\
+Dispider~\citep{qian2025dispider} & 1 fps & 54.55 & 36.06 & 34.72 & 41.78 \\
+TimeChat-Online~\citep{yao2025timechatonline} & 1 fps & 58.60 & 42.00 & 36.40 & 45.60 \\
+StreamForest~\citep{zeng2025streamforest} & 1 fps & 61.20 & 52.02 & 53.49 & 55.57 \\
+QueryStream~\citep{zhang2026querystream} & -- & 61.40 & 42.10 & 39.03 & 47.51 \\
+StreamAgent~\citep{yang2025streamagent} & 1 fps & 61.30 & 41.70 & 45.40 & 49.40 \\
+Qwen3-VL-8B-Instruct$^\ast$~\citep{bai2025qwen3vl} & -- & 61.60 & 41.00 & 37.70 & 46.80 \\
+MiniCPM-o 4.5~\citep{cui2026minicpmo45realtimefullduplex} & 1 fps & 67.30 & \underline{55.90} & \underline{55.90} & 59.70 \\
+StreamBridge~\citep{wang2025streambridge}, Qwen2-VL-7B + Stream-IT & 1 fps & \underline{71.30} & \textbf{68.05} & 48.36 & \textbf{62.57} \\
+\midrule
+\textsc{Foresight} & adaptive & \rev{\textbf{75.32}} & \rev{55.17} & \textbf{56.37} & \rev{\underline{62.29}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\rev{The ablation with in context learning example that required task-specific calibration are in Appendix~\ref{app:historical_ablations} .}
+
+\subsection{\rev{Measured Scheduling and Execution Costs}}
+\label{sec:measured_execution}
+\rev{Table~\ref{tab:module_cost_main} reports accuracy and measured module costs together.}
+\rev{Reproduced QueryStream and StreamAgent runs on OmniPro use the same frozen Qwen3-VL-8B backbone as \textsc{Foresight}.}
+\rev{A cache snapshot costs 11\,ms per check and requires one additional cache copy in memory.}
+\rev{At similar check rates (about 0.30 versus 0.25 checks per second), the fixed check schedule and frame rate produce more duplicate triggers for the same events. Model-chosen Next Check and FPS improve Joint F1 by 2.51 points while using approximately 2.5$\times$ less computation (\hyperref[tab:fixed_schedule]{Table~\ref*{tab:fixed_schedule}}). The purpose of adaptive FPS is to retain useful evidence at lower cost; an unchanged score when FPS is removed does not imply unchanged computation. Appendix~\ref{app:measured_execution} reports module timings and interval choices relative to upcoming events.}
+
+\begin{table}[H]
+\color{blue}
+\caption{\rev{\textbf{Accuracy and execution costs on OmniPro Online.} One GH200 is shared by both twins. Accuracy metrics are percentages; timings are per video second or per check, as indicated.}}
+\label{tab:fixed_schedule}
+\label{tab:module_cost_main}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Metric or module & Fixed schedule/FPS & \textsc{Foresight} \\
+\midrule
+Joint F1 & 24.63 & \textbf{27.14} \\
+Time F1 & 43.26 & \textbf{46.85} \\
+Content accuracy & 54.19 & \textbf{59.24} \\
+\midrule
+Vision encoder, per video second & 273\,ms & 59\,ms \\
+Ingest prefill, per video second & 396\,ms & 98\,ms \\
+Cache snapshot, per check & 11\,ms & 11\,ms \\
+Think, per check & 3.45\,s & 2.07\,s \\
+Decoded tokens/check & 20.2 & 21.7 \\
+Think, per video second & 1,024\,ms & 508\,ms \\
+Readiness-to-check-completion wall time, median & 1.48\,s & 0.84\,s \\
+\midrule
+Computation per video second & 1.70\,s & 0.67\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\rev{The computation total sums timed vision, Ingest, cache-maintenance, and Think work per video second.(Appendix~\ref{app:measured_execution}).}
+
+\rev{Matched runs on identical examples improve the frozen backbone by 6.36 and 16.43 points on StreamingBench and OVO-Bench, respectively (Appendix~\ref{app:matched_backbone}).}

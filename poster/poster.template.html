@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foresight poster (A0 portrait)</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/Inter-400.ttf)}
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/Inter-500.ttf)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/Inter-600.ttf)}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/Inter-700.ttf)}
+@font-face{font-family:Inter;font-weight:800;src:url(fonts/Inter-800.ttf)}
+@page{size:841mm 1189mm;margin:0}
+:root{--g:#1f9d55;--gd:#14532d;--gl:#eaf7ef;--gll:#f4fbf6;--fg:#1d1d1f;--mut:#5f6368;--bd:#dfe5e2;--amber:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:841mm;height:1189mm;background:#fff}
+body{font-family:Inter,sans-serif;color:var(--fg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:841mm;height:1189mm;padding:14mm 18mm 14mm;display:flex;flex-direction:column;gap:9mm;overflow:hidden}
+
+/* ---------- header (green tint band) ---------- */
+header{display:flex;align-items:center;gap:8mm;padding:8mm 12mm;border-radius:9mm;
+  background:linear-gradient(120deg,#dff3e7 0%,#eef9f2 45%,#e3f5ea 100%)}
+.logos{flex:0 0 122mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8mm}
+.logos img{display:block}
+.lg-naamii{height:60mm}
+.lg-insait{width:118mm}
+.lg-ucl{width:106mm}
+.lg-abdn{display:flex;align-items:center;gap:4mm}
+.lg-abdn img{height:38mm}
+.lg-abdn span{font-family:"DejaVu Serif",Georgia,serif;font-size:8.2mm;line-height:1.08;letter-spacing:.5mm}
+.htext{flex:1;text-align:center}
+h1{font-size:27mm;line-height:1.05;font-weight:800;letter-spacing:-.6mm}
+h1 .n{color:var(--g)}
+h1 .tele{height:1.05em;width:1.05em;vertical-align:-.2em;margin-right:.18em}
+.authors{font-size:9.2mm;font-weight:600;margin-top:6mm;line-height:1.45}
+.authors span{white-space:nowrap;margin:0 3mm}
+sup{font-size:.6em;font-weight:600}
+.affil{font-size:7mm;color:#4b5563;margin-top:2.5mm;line-height:1.4}
+.affil span{white-space:nowrap;margin:0 3mm}
+
+/* ---------- sections ---------- */
+section{display:flex;flex-direction:column;gap:5mm}
+h2{font-size:15mm;font-weight:800;letter-spacing:-.3mm;display:flex;align-items:center;gap:5mm}
+h2::before{content:"";width:3.2mm;height:12mm;border-radius:2mm;background:var(--g)}
+h3{font-size:9.6mm;font-weight:700;margin-bottom:3mm;color:#333}
+.row{display:flex;gap:9mm}
+.col{display:flex;flex-direction:column;min-width:0}
+.fig{width:100%;display:block}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:6.6mm;color:var(--mut);margin-top:2.5mm;line-height:1.3}
+
+/* intro */
+.q{font-size:10.4mm;font-weight:600;font-style:italic;line-height:1.25;color:var(--gd);margin-bottom:7mm;padding:3mm 0 3mm 6mm;border-left:2.2mm solid var(--g)}
+.mi{display:flex;gap:5mm;align-items:flex-start;font-size:9.6mm;line-height:1.26;margin-bottom:5.5mm}
+.mi .ic{flex:0 0 7.5mm;height:7.5mm;border-radius:50%;background:var(--g);margin-top:2.4mm}
+.mi b{font-weight:800}
+
+/* foresight side cards */
+.card{border-radius:7mm;padding:8mm 9mm;display:flex;flex-direction:column;gap:6mm;justify-content:center;height:100%}
+.card.amber{background:#fff7e8}
+.card.green{background:var(--gll)}
+.lead{font-size:13mm;line-height:1.3;font-weight:500}
+.lead b{font-weight:800}
+.chips{display:flex;flex-direction:column;gap:4mm}
+.chip{display:flex;align-items:center;gap:4mm;font-size:8.8mm;line-height:1.2;background:#fff;border-radius:4mm;padding:3.6mm 5mm;box-shadow:0 .6mm 0 rgba(0,0,0,.06)}
+.chip .k{flex:0 0 auto;font-weight:800;border-radius:3mm;padding:1.2mm 3.4mm;font-size:7mm;color:#fff}
+.amber .k{background:var(--amber)}
+.green .k{background:var(--g)}
+.chip b{font-weight:800}
+
+/* conclusion */
+.concl{display:grid;grid-template-columns:1fr 1fr;gap:7mm;height:100%}
+.box{border-radius:7mm;padding:7mm 8mm}
+.box h4{font-size:9mm;font-weight:800;margin-bottom:4mm}
+.box ul{list-style:none;display:flex;flex-direction:column;gap:4mm}
+.box li{font-size:8.2mm;line-height:1.26;padding-left:7mm;position:relative}
+.box li::before{content:"";position:absolute;left:0;top:2.8mm;width:3.6mm;height:3.6mm;border-radius:50%}
+.box.take{background:var(--gll)} .box.take li::before{background:var(--g)}
+.box.lim{background:#f5f5f6} .box.lim li::before{background:#9aa3ad}
+.box b{font-weight:800}
+.qrcol{flex:0 0 100mm;align-items:center;justify-content:center;text-align:center}
+.qrcol img{width:94mm;height:94mm;display:block}
+.qrt{font-size:8.6mm;font-weight:800;margin-top:3mm}
+.qrl{font-size:6.4mm;color:var(--mut);margin-top:1mm}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="logos">
+    <img class="lg-naamii" src="logos/naamii.svg" alt="NAAMII">
+    <img class="lg-insait" src="logos/insait.svg" alt="INSAIT">
+  </div>
+  <div class="htext">
+    <h1><img class="tele" src="logos/telescope.svg" alt=""><span class="n">Foresight</span>: Planning Future Perception in Streaming VLMs without Retraining</h1>
+    <div class="authors">
+      <span>Ashok Prasad Neupane<sup>1</sup></span><span>Dipan Bartaula<sup>1</sup></span><span>Ankit Belbase<sup>2</sup></span><span>Saugat Adhikari<sup>2</sup></span><br><span>Samip Ghimire<sup>2</sup></span><span>Saroj Poudel<sup>2</sup></span><span>Binod Bhattarai<sup>1,3,4</sup></span><span>Danda Pani Paudel<sup>1,5</sup></span>
+    </div>
+    <div class="affil">
+      <span><sup>1</sup>NAAMII, Nepal</span><span><sup>2</sup>Independent Researcher</span><span><sup>3</sup>University College London, UK</span><span><sup>4</sup>University of Aberdeen, UK</span><br><span><sup>5</sup>INSAIT, Sofia University &ldquo;St. Kliment Ohridski&rdquo;, Bulgaria</span>
+    </div>
+  </div>
+  <div class="logos">
+    <img class="lg-ucl" src="logos/ucl.svg" alt="UCL">
+    <div class="lg-abdn"><img src="logos/aberdeen_shield.svg" alt="University of Aberdeen"><span>UNIVERSITY<br>OF ABERDEEN</span></div>
+  </div>
+</header>
+
+<!-- ================= Introduction ================= -->
+<section>
+  <div class="row">
+    <div class="col" style="flex:0 0 378mm">
+      <h2>Introduction</h2>
+      <div style="margin-top:5mm">
+        <div class="q">Can an off-the-shelf VLM be a proactive streaming assistant without any training?</div>
+        <div class="mi"><span class="ic"></span><div>Off-the-shelf VLMs can already work in streaming, proactive settings. They need a better <b>architecture</b>, not more training.</div></div>
+        <div class="mi"><span class="ic"></span><div>Off-the-shelf VLMs can already <b>anticipate</b> what is going to happen in the next few seconds. No one is using it to plan the compute.</div></div>
+        <div class="mi"><span class="ic"></span><div><b>Asynchronous.</b> Keep watching while speaking. Never block, or important events are missed.</div></div>
+        <div class="mi"><span class="ic"></span><div><b>Proactive.</b> Know when to talk and what to say: respond as soon as the evidence is sufficient.</div></div>
+        <div class="mi" style="margin-bottom:0"><span class="ic"></span><div><b>Efficient.</b> Cheap enough to run in real time.</div></div>
+      </div>
+    </div>
+    <div class="col" style="flex:1;justify-content:flex-end">
+      <img class="fig" src="fig/teaser_poster.svg" alt="Proactive, asynchronous, real-time landscape">
+    </div>
+  </div>
+</section>
+
+<!-- ================= Foresight ================= -->
+<section>
+  <h2>Foresight</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 462mm"><img class="fig" src="fig/foresight_archi.svg" alt="Foresight architecture"></div>
+    <div class="col" style="flex:1">
+      <div class="card amber">
+        <div class="lead"><b>Ingest</b> continuously and asynchronously keeps ingesting the incoming video stream while <b>Think</b> produces the response.</div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col" style="flex:0 0 462mm">
+      <h3>On one stream: &ldquo;Tell me when a player scores a goal&rdquo;</h3>
+      <img class="fig" src="fig/state_update_tokens.png" alt="Foresight on one stream">
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card green">
+        <div class="lead">The <b>plan reconfigures the system</b> according to the task and the dynamics of the ongoing stream, making it efficient enough to run in <b>real time</b>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Results ================= -->
+<section>
+  <h2>Results</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 392mm"><h3>OmniPro Online (Joint F1 of time and content)</h3><div class="fig">{{chart_omnipro}}</div></div>
+    <div class="col" style="flex:1"><h3>StreamingBench</h3><div class="fig">{{chart_sb}}</div></div>
+    <div class="col" style="flex:1"><h3>OVO-Bench</h3><div class="fig">{{chart_ovo}}</div></div>
+  </div>
+</section>
+
+<!-- ================= Ablation / Conclusion / QR ================= -->
+<div class="row" style="flex:1">
+  <section class="col" style="flex:0 0 232mm">
+    <h2>Ablation</h2>
+    <div class="fig">{{chart_compute}}</div>
+    <div class="cap">Model-chosen check time + FPS vs. a fixed 1&thinsp;s / 1&thinsp;FPS schedule</div>
+  </section>
+  <section class="col" style="flex:1">
+    <h2>Conclusion</h2>
+    <div class="concl">
+      <div class="box take"><h4>Takeaways</h4><ul>
+        <li><b>Anticipation is a control signal:</b> use it to decide where compute goes.</li>
+        <li><b>Training-free:</b> gains come for free with stronger backbones.</li>
+      </ul></div>
+      <div class="box lim"><h4>Limitations</h4><ul>
+        <li>Foresight fades within seconds, so the planner must check often.</li>
+        <li>Bounded by the backbone: its temporal grounding, activity recognition and overall video understanding cap what Foresight can do.</li>
+        <li>No memory system: older context is compacted or evicted from a fixed KV-cache budget.</li>
+      </ul></div>
+    </div>
+  </section>
+  <div class="col qrcol">
+    <img src="fig/qr_foresight.svg" alt="QR code">
+    <div class="qrt">Scan for project page</div>
+    <div class="qrl">thenaivekid.github.io/foresight</div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

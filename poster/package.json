@@ -1,0 +1,7 @@
+{
+  "name": "foresight-poster",
+  "private": true,
+  "description": "Renders the Foresight A0 poster (poster.html) to PDF with headless Chrome.",
+  "scripts": { "build": "python3 build.py && node render.js" },
+  "dependencies": { "puppeteer-core": "^22.0.0" }
+}

@@ -10,6 +10,8 @@ Authors: Ashok Prasad Neupane (NAAMII), Dipan Bartaula (NAAMII), Ankit Belbase, 
 - [arXiv abstract](https://arxiv.org/abs/2610.03123): arXiv:2610.03123 (submitted 2 Oct 2026)
 - [Paper PDF](https://arxiv.org/pdf/2610.03123)
 - [Code](https://github.com/thenaivekid/foresight)
+- [Poster (A0 PDF)](https://thenaivekid.github.io/foresight/static/pdf/foresight_poster_A0.pdf)
+- [Paper LaTeX source](https://github.com/thenaivekid/foresight/tree/main/paper)
 - [Hugging Face paper page](https://huggingface.co/papers/2610.03123)
 
 ## Problem

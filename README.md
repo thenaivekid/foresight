@@ -2,6 +2,7 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2610.03123-b31b1b.svg)](https://arxiv.org/abs/2610.03123)
 [![Project Page](https://img.shields.io/badge/Project-Page-1f9d55.svg)](https://thenaivekid.github.io/foresight/)
+[![Poster](https://img.shields.io/badge/Poster-A0%20PDF-1f9d55.svg)](poster/foresight_poster_A0.pdf)
 
 Official code for **Foresight**, a training-free method that makes streaming vision-language
 models (video LLMs) proactive and asynchronous.
@@ -51,6 +52,10 @@ evaluation/        Evaluation harness
   judge_offline.py    LLM-judged content scoring
   benchdata/          StreamingBench and OVO-Bench loaders
   ...                 Ablation, sweep, and reporting scripts
+
+paper/             LaTeX source of the paper (build_preprint.sh builds the public PDF)
+poster/            A0 poster: source, charts, logos and the rendered PDF
+docs/              Project page (GitHub Pages)
 
 requirements.txt
 ```

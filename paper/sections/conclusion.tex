@@ -1,0 +1,21 @@
+
+\section{Conclusion}
+We presented \textsc{Foresight}, a training-free framework that turns a frozen, off-the-shelf VLM into a proactive and asynchronous streaming system. Our central argument is that a streaming VLM already understands a scene well enough to know what it is still missing, and can therefore plan its own future perception instead of reacting only to what has already arrived. \textsc{Foresight} realizes this idea with two copies of the same model over a shared KV cache: one keeps ingesting the stream, while the other plans in the background when to reason next, what to check then, and how densely to sample, so that planning never pauses perception. The experiments support this design. \rev{With a frozen Qwen3-VL-8B backbone and no calibration, \textsc{Foresight} reaches 27.14 Joint F1 on OmniPro Online, against 13.5 for the strongest trained baseline. It achieves 64.77 overall on StreamingBench and 62.29 on OVO-Bench, improving its matched backbone by 6.36 and 16.43 points, respectively. Model-chosen scheduling improves Joint F1 by 2.51 points while using 2.5$\times$ less computation than the fixed-schedule configuration allowing Foresight to run in real time.} Because no weights are updated, the same controller can directly benefit from stronger backbones as they become available. More broadly, our results suggest that anticipation is most valuable not as a prediction to be scored, but as a way for a model to decide how to spend its own computation on what comes next.
+
+
+
+
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+The accuracy of \textsc{Foresight}'s anticipation and temporal event
+localization depends on the capacity of the underlying VLM. Because the
+controller relies heavily on these abilities to decide when to reason and
+respond, reliable operation requires a VLM with strong future anticipation and
+temporal grounding. Future work should improve these capabilities through
+stronger backbones or dedicated inference-time mechanisms. After an initial false trigger, the model can occasionally continue reporting
+an event even when subsequent observations do not support it. Providing the
+Think LLM with a history of what has been observed and already reported reduces
+this behavior substantially, but does not eliminate it. The controller also remains sensitive to prompt wording, motivating
+future work on more prompt-robust control policies.
+\rev{Comparisons with current frontier real-time commercial systems remain future work.}

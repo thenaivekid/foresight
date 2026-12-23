@@ -1,0 +1,157 @@
+
+\documentclass{article} %
+\usepackage{iclr2027_conference,times}
+
+\input{math_commands.tex}
+
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{adjustbox}
+\usepackage{etoolbox}
+\BeforeBeginEnvironment{tabular}{\begin{adjustbox}{max width=\linewidth}}
+\AfterEndEnvironment{tabular}{\end{adjustbox}}
+\newcommand{\rev}[1]{{\color{blue}#1}}
+\raggedbottom
+
+\title{Foresight: Planning Future Perception in Streaming VLMs without Retraining
+}
+
+
+\author{
+Ashok Prasad Neupane$^{1,*,\dagger}$ \quad
+Dipan Bartaula$^{2,*}$ \quad
+Ankit Belbase$^{1}$ \quad
+Saugat Adhikari$^{1}$ \\
+\textbf{Samip Ghimire$^{1}$ \quad
+Saroj Poudel$^{1}$ \quad
+Binod Bhattarai$^{2,3,4}$ \quad
+Danda Pani Paudel$^{2,5}$} \\[0.6em]
+\normalfont\small
+$^{1}$Independent Researcher \quad
+$^{2}$NAAMII, Nepal \quad
+$^{3}$University College London, UK \quad
+$^{4}$University of Aberdeen, UK \\
+$^{5}$INSAIT, Sofia University ``St.~Kliment Ohridski'', Bulgaria \\[0.3em]
+$^{*}$Equal contribution \quad
+$^{\dagger}$Corresponding author: \texttt{neupane.ashok.9696@gmail.com}
+}
+
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+\begin{document}
+
+\maketitle
+
+
+\vspace{-0.8em}
+
+\begin{center}
+    \captionsetup{type=figure}
+    \includegraphics[width=0.66\textwidth]{figures/teaser_E.pdf}
+    \caption{\textbf{Foresight shifts streaming VLMs from reactive to proactive inference}. Left: existing methods often require additional training, where the proactive and asynchronous nature are vital for human-AI interactivity. \rev{Right: calibration-free Foresight reaches 27.14 Joint F1 with 0.67 compute seconds per video second.}}
+    \label{fig:teaser}
+    \label{fig:teaser-bubble}
+\end{center}
+
+\vspace{0.4em}
+
+
+
+\begin{abstract}
+
+
+
+Existing streaming vision-language models (VLMs) continuously perceive and
+reason over visual streams, but their computational pathways remain fixed
+throughout inference. Consequently, they cannot adapt computation to evolving
+scene dynamics, where different future events demand different levels and
+forms of perception. We show that streaming VLMs inherently possess the ability
+to anticipate the immediate future, and leverage this capability to dynamically
+configure future computation in a training-free manner. Realizing such
+anticipatory computation, however, is very challenging: future anticipation
+must be sufficiently reliable to guide computation, planning must run
+concurrently with streaming inference, and online reconfiguration must incur
+negligible overhead.
+
+To address these challenges, we introduce \textsc{Foresight}, a dual-stream
+architecture comprising two Siamese LLMs with shared weights, input encoders,
+and KV cache. The first LLM continuously processes incoming tokens, while the
+second runs ahead of the stream to anticipate future context, plan future
+computation, and generate task responses without interrupting streaming
+inference. Each plan decides when to reason next, what to check then, and how
+densely to sample, keeping transient evidence separate from persistent control.
+The resulting computation plan is executed online through an efficient
+reconfiguration protocol with schema-guided decoding and lightweight diff-based
+updates, enabling dynamic adaptation with low overhead. \rev{With a frozen Qwen3-VL-8B backbone and no calibration, \textsc{Foresight} achieves 27.14 mean joint F1 on OmniPro Online, exceeding the strongest trained baseline by 13.6 points, while improving its matched frozen backbone by 6.36 points on StreamingBench and 16.43 on OVO-Bench.} Our source code will be made publicly available.
+
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/literature_review}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/conclusion}
+
+\clearpage
+\section{AI Use Statement}
+In this work, we used generative AI tools to assist in implementing parts of
+the evaluation and inference code and in correcting \LaTeX{} formatting\rev{, and to assist with language editing and organizing the rebuttal-based manuscript revision}. We
+did not use generative AI tools to develop the conceptual framework, propose
+hypotheses, design the methodology or experiments, or interpret results;
+generating synthetic data, mathematical claims, proofs, and translation are
+not applicable to this work. Separately, as part of the benchmark protocol,
+GPT-4o-mini is used as an automatic judge of content correctness for
+Event-Narration and Step-Instruction
+(Appendix~\ref{app:omnipro_online_breakdown}). All AI-assisted code was reviewed and
+tested, and we take full responsibility for the content of this
+work.
+
+\renewcommand{\refname}{References}
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{iclr2027_conference}
+
+\input{sections/supplementary}
+
+
+\end{document}

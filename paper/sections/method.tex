@@ -1,0 +1,164 @@
+
+\section{Foresight}
+\label{sec:method}
+\begin{figure}[t]
+    \centering
+    \includegraphics[
+        width=\linewidth,
+        trim=100 17 9 14,
+        clip
+    ]{figures/foresight_archi.pdf}
+    
+    \caption{\textbf{\textsc{Foresight} overview.} One frozen VLM runs as two twins over a shared KV cache $C_t$. The \emph{Ingest LLM} (perception) appends every frame admitted by the Vision Gate to $C_t$ and never stops. When a check is due, the \emph{Think LLM} (planning) reads a snapshot of $C_t$ and writes a plan $\pi_t = (s_t, u_t)$ (right panel): an evidence state $s_t$ and a control update $u_t$. The \emph{Live Executor} applies $u_t$ along the green control lines and emits the answer once the evidence is sufficient.}
+
+    \label{fig:foresight-overview}
+\end{figure}
+
+Foresight is a
+training-free method that equips an off-the-shelf VLM for proactive streaming
+tasks. It combines asynchronous perception, planning, and response generation,
+dynamically reconfiguring computation according to the evolving activity in
+the stream to support real-time human--computer interaction. Here,
+Section~\ref{sec:architecture} explains the architecture illustrated in
+Figure~\ref{fig:foresight-overview}, while
+Section~\ref{sec:dynamic_behavior} describes the system's dynamic behavior
+illustrated in Figure~\ref{fig:dynamic_behavior} and
+Algorithm~\ref{alg:foresight}.
+
+\subsection{Architectural Overview}
+\label{sec:architecture}
+
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[
+        width=0.96\textwidth,
+        trim=3mm 5mm 3mm 5mm,
+        clip
+    ]{figures/state_update_tokens.pdf}
+
+    \caption{\textbf{\textsc{Foresight} on one stream.} Task: ``Let me know when a player scores a goal.'' Time runs left to right, and the red line marks the goal. \rev{From top to bottom, Stream shows the incoming video, and Admitted shows the frames selected by the model-chosen frame rate as the scene evolves; faded frames are dropped before encoding. Token selection then prunes visual tokens within admitted frames: faded patches indicate removed tokens, while blank slots correspond to dropped frames that never reach this stage. The patch overlays are schematic illustrations.} The \emph{Ingest} never pauses (Alg.~\ref{alg:foresight}, lines 3--6), and the cache grows slowly at 1\,fps and faster at 8\,fps. The \emph{Think} LLM wakes only at scheduled checks (green bars; line 8), and the interval $\Delta$ is set by the previous plan (line 17). Early plans track only the player and ball. As a shot develops, a plan raises sampling to 8\,fps and adds the goalkeeper and net; later plans compact the cache (thus KV-cache drops). Just after the goal, the evidence is sufficient and the answer is emitted; the plan then drops the goalkeeper and net, and sampling returns to 1\,fps.}
+    \label{fig:dynamic_behavior}
+\end{figure}
+
+
+\textbf{Live Executor.}
+As shown in Figure~\ref{fig:foresight-overview} the Live Executor takes the plan and reconfigures the system via python program. It maintains the memory of what event happened at what time.
+
+\textbf{Vision Gate.}
+It samples the stream at the frame rate set by
+the plan: sparsely while nothing relevant is happening, and more densely
+when the planner expects an event, so that the moments that matter are captured. Frames that are not admitted are never encoded,
+which saves computation during quiet stretches of the video and intervals irrelevant to the task at hand.
+
+\textbf{Vision Encoder.} The Vision Encoder is the VLM's own frozen image encoder that turns each admitted frame into visual tokens and then takes \texttt{keep class} and \texttt{ignore class} to dynamically prune tokens of irrelevant parts of the video as configured by the Live Executor via the generated plan.
+
+\textbf{Ingest LLM.} The Ingest LLM writes the task query and then the visual tokens of each admitted frame into the shared KV cache $C_t$, in the order they arrive. It runs independently of the Think LLM and never waits for a plan, so perception continues while planning happens. It is also the only component that writes to $C_t$, which keeps the cache in one consistent temporal order.
+
+
+\textbf{Shared KV-cache.}
+It acts as the communication channel between the continuously running Ingest LLM and Think LLM so that the Think LLM can simply take the context accumulated so far and quickly generate a plan instead of encoding the inputs. To stay
+within a fixed memory budget, old entries are evicted with a sliding
+window, or compacted when the plan asks for it.
+
+\textbf{Think LLM.} The Think LLM acts as the controller of \textsc{Foresight}. It reads the shared KV cache $C_t$ and writes a plan $\pi_t$ that reconfigures the system for the stream ahead. The Live Executor wakes the Think LLM at the time the last plan chose. It also passes along the question that plan left open, so the Think LLM knows what to look for. The Think LLM reads a copy of $C_t$ and never writes to it. This keeps its own reasoning out of the visual history. Instead, the Live Executor keeps a record of what it has already observed and reported (\texttt{seen} and $R_t$) and passes it to later plans.
+
+\textbf{Plan.}
+Each time the Think LLM runs, it writes a plan
+\begin{equation}
+    \pi_t = \bigl(s_t,u_t\bigr).
+    \label{eq:plan_decomposition}
+\end{equation}
+
+
+\emph{Control Fields} ($u_t$). \texttt{FPS} field configures Vision Gate to sample frames at adaptive frame rate while \texttt{keep class} and \texttt{ignore class} configure which objects in the stream should get attention for performing the task. \texttt{Compact Now} sends signal to KV-cache to compact the context.\texttt{Next Check} and \texttt{Next Question} configure Think LLM by controlling when it is invoked next for updating plan and what it should pay attention to then respectively.
+
+\emph{User Response} ($s_t$). \texttt{Have enough info} says whether the
+evidence is sufficient to proactively give response. If it is, \texttt{Event time} gives when the event
+happened and \texttt{Answer} to the user. 
+
+\subsection{Dynamic Behaviour}
+\label{sec:dynamic_behavior}
+Figure~\ref{fig:dynamic_behavior} traces \textsc{Foresight} on one stream. The Vision Gate admits frames at the current frame rate, and the Vision Encoder turns them into visual tokens, dropping the tokens of object classes the plan ignores. The Ingest LLM appends the task query and these tokens to the shared KV cache $C_t$ without pausing. Meanwhile, at each scheduled check, the Think LLM reads a snapshot of $C_t$ and writes a plan $\pi_t$. The Live Executor then applies the plan. It compacts the cache if \texttt{Compact Now} is set, and it passes any new \texttt{FPS}, \texttt{Keep Classes}, or \texttt{Ignore Classes} to the Vision Gate and Vision Encoder, which adjust frame- and token-level pruning for the frames to come.
+
+Algorithm~\ref{alg:foresight} gives the same procedure for a frozen VLM $\mathcal{M}$, a visual stream $V$, and a task instruction $I$. Two loops run concurrently. The perception loop (lines 3--6) encodes each admitted frame $x_t$ with $\mathcal{M}_{\mathrm{enc}}$ and appends it to the causal state, turning $C_{t^-}$ into $C_t$. The planning loop (lines 7--18) waits until video time reaches the scheduled check $\tau_{\mathrm{next}}$, takes a read-only snapshot $C_t^{\mathrm{snap}}$, and plans from it together with the open question $U.q$ and the response history $R_t$. It merges the control update into $U$ and applies it. If the output gate lets the answer through, the answer is sent to the user and added to $R_t$. Finally, the next check is set to $t + U.\Delta$. The controller starts from default $U_0$ and $\Delta_0$.
+
+\begin{algorithm}[t]
+\caption{\textsc{Foresight}: anticipatory control for streaming VLM inference}
+\label{alg:foresight}
+\small
+\begin{algorithmic}[1]
+
+\Require frozen VLM $\mathcal{M}$, visual stream $V$, task instruction $I$
+
+\State $C_0 \gets \textsc{InitializeContext}(\mathcal{M},I)$
+\State $U \gets U_0$; \;
+       $R_0 \gets \varnothing$; \;
+       $\tau_{\mathrm{next}} \gets \Delta_0$
+
+\Statex
+\Statex \textbf{The following two roles run concurrently:}
+
+\Statex \textit{Streaming perception --- sole writer of $C_t$}
+
+\For{each admitted observation $(t,x_t)$}
+
+    \State $C_t
+           \gets
+           \textsc{Append}\!\left(
+               C_{t^-},
+               \mathcal{M}_{\mathrm{enc}}(x_t)
+           \right)$
+
+    \State \textsc{Publish}$(t)$
+
+\EndFor
+
+\Statex
+\Statex \textit{Anticipatory planning --- snapshot reader}
+
+\While{stream is active}
+
+    \State \textbf{wait until} published video time
+           $t \geq \tau_{\mathrm{next}}$
+
+    \State $C_t^{\mathrm{snap}}
+           \gets
+           \textsc{Snapshot}(C_t)$
+
+    \State $\pi_t=(s_t,u_t)
+           \gets
+           \textsc{Plan}\!\left(
+               \mathcal{M},
+               C_t^{\mathrm{snap}},
+               U.q,
+               R_t
+           \right)$
+           \Comment{Alg.~\ref{alg:schema_walk}}
+
+    \State $U
+           \gets
+           \textsc{Merge}(U,u_t)$
+
+    \State \textsc{ApplySamplingControl}$(U.\mathrm{fps})$
+
+    \If{\textsc{ShouldEmit}$(s_t,p_{\mathrm{hit},t},t)$}
+           \Comment{Alg.~\ref{alg:output_gate}}
+
+        \State \textsc{Emit}$(s_t.\mathrm{answer})$
+
+        \State $R_t
+               \gets
+               \textsc{UpdateHistory}
+               (R_t,t,s_t.\mathrm{answer})$
+
+    \EndIf
+
+    \State $\tau_{\mathrm{next}}
+           \gets
+           t + U.\Delta$
+
+\EndWhile
+
+\end{algorithmic}
+\end{algorithm}

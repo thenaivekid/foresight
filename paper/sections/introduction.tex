@@ -1,0 +1,33 @@
+\section{Introduction}
+\label{sec:introduction}
+Vision-language models (VLMs)~\citep{lin2024vila,li2024llavaonevision,wang2024qwen2vl} have made substantial progress in understanding complex visual content, but most existing models operate offline: they receive a fixed input, perform a predetermined computation, and produce an answer. In contrast, real-world visual intelligence is inherently streaming. An agent observing a live video must continuously process new observations while deciding \emph{when} the available evidence is sufficient, \emph{what} information should be examined next, and \emph{how much} computation should be allocated to the evolving scene. These decisions are especially important in human-AI interaction, where the system must respond to events \emph{proactively}, without being explicitly prompted, and \emph{asynchronously}, staying engaged with the user and the stream while deeper computation runs in the background.
+
+Existing streaming VLMs meet these requirements only in part. Many learn when
+to respond
+\citep{chen2024videollmonline,wang2025videollm,wang2026mmduet2,qian2025dispider,azad2026streamready},
+reduce the cost of each step through frame sampling or token pruning
+\citep{chen2024fastv,yao2025timechatonline}, or use memory compression
+\citep{qian2024streaminglongvideounderstanding,xu2026streamingvlmrealtimeunderstandinginfinite,chen2026streamtttreconcilingrealtimeperception};
+some also separate lightweight stream monitoring from heavier asynchronous
+reasoning
+\citep{qian2025dispider,wang2025streambridge,ding2025streammind,li2025lionfs,yakushev2025asynchronous}.
+Figure~\ref{fig:teaser} sorts these methods according to whether they are
+proactive and whether they are asynchronous. Yet even methods that are both
+proactive and asynchronous still control computation reactively, based on what
+has already arrived rather than on what is expected. In an evolving scene, the
+best next step is often to wait for the right evidence. Existing systems leave
+that wait to either a fixed schedule \citep{yang2025streamagent} or a learned
+trigger \citep{wang2025streambridge,ding2025streammind,azad2026streamready}.
+
+
+We argue that this wait should be planned by the model itself. In fact, a streaming VLM already understands the scene well enough to know what it is still missing, so it can also estimate when that information will appear and what to check once it does. We therefore treat anticipation not as a prediction target but as a way to control computation: at each reasoning step, the model identifies what remains uncertain, decides when to look again, and sets how densely to sample until then. Streaming inference then becomes a closed loop rather than a fixed sequence of computations, with the model's current state deciding how it processes the future. Figure~\ref{fig:foresight-overview} sketches this loop: one copy of a frozen VLM keeps ingesting the stream, while a second copy reads the same state in the background and writes the plan. Because planning never pauses perception and requires no retraining, this places our approach in the proactive, asynchronous, training-free corner of Figure~\ref{fig:teaser}.
+
+Turning anticipation into control raises three planning challenges: (i) reliability: wrong anticipation misguides reasoning; (ii) concurrency: planning must run alongside perception; and (iii) efficiency: its cost must not negate adaptive inference gains. We address these with \textbf{\textsc{Foresight}}, a training-free perception-planning architecture built on a frozen VLM. For reliability, each plan separates a \emph{transient} evidence state, rebuilt from current observations at every step, from a \emph{persistent} control update that records when to check next and which question to revisit. \rev{Responses use a fixed threshold on the model's evidence confidence without task-specific calibration.} For concurrency, we use a Siamese architecture comprising Ingest and Think copies. The Ingest copy is the only writer to the shared KV cache, while the Think copy plans from a read-only snapshot, so planning never blocks ingestion. For efficiency, the runtime fills in the plan's fixed structure itself, the model decodes only the values that require reasoning, and a live executor applies the result to the input gate, the encoder, and the cache.
+
+
+We evaluate \textsc{Foresight} with a frozen Qwen3-VL-8B backbone. \rev{On OmniPro Online, calibration-free \textsc{Foresight} reaches 27.14 mean Joint F1, against 13.5 for the strongest baseline, MiniCPM-o 4.5, on the same 932 samples. It also improves its matched frozen backbone by 6.36 points on StreamingBench and 16.43 points on OVO-Bench. Model-chosen Next Check and FPS reduce computation from 1.70 to 0.67 seconds per second of video while improving Joint F1 from 24.63 to 27.14 (Table~\ref{tab:fixed_schedule}). These results reinforce anticipation as a way to control computation: the model decides when useful evidence is expected and allocates its future perception accordingly.} Our contributions are:
+\begin{itemize}
+    \item We formulate \textbf{anticipatory computation} for streaming VLMs, in which the model uses its current understanding of the scene to decide when to reason next, what to check then, and how densely to sample until then.
+    \item We introduce \textbf{\textsc{Foresight}}, a training-free architecture in which one frozen VLM perceives and plans over a shared causal state, so that planning runs asynchronously without pausing perception, and plans are decoded and executed with little overhead.
+    \item We show that this inference-time controller leads all compared systems on proactive responding, improves streaming understanding, and helps most where evidence arrives later, supporting anticipation as a way to control computation, not just prediction.
+\end{itemize}

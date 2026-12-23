@@ -1,0 +1,22 @@
+\begingroup\color{blue}
+\paragraph{Matched-backbone comparisons.}
+\label{app:matched_backbone}
+Matched runs use identical examples, video-only input, the same frame budget, and OVO-Bench v2. StreamingBench includes Proactive Output in Contextual for all methods; the overall weights are 2,500/1,000/1,000 questions for RTVU/Omni-Source/Contextual. OVO-Bench averages the three task-group means. These matched overall results are distinct from the published reference rows in the main benchmark tables.
+\begin{table}[H]
+\caption{\rev{\textbf{Matched runs under the same protocol and samples.} Accuracy (\%); -- indicates a result not reported in the rebuttal.}}
+\label{tab:matched_backbone}
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Model & StreamingBench & OVO-Bench \\
+\midrule
+Qwen3-VL-8B, frozen backbone & 58.41 & 45.86 \\
+QueryStream (Qwen3-VL-8B) & -- & 46.80 \\
+StreamAgent & 56.45 & 48.41 \\
+MiniCPM-o 4.5 & 61.45 & 59.10 \\
+\textsc{Foresight} & \textbf{64.77} & \textbf{62.29} \\
+\bottomrule
+\end{tabular}
+\end{table}
+On identical samples, \textsc{Foresight} improves its frozen backbone by 6.36 and 16.43 points and leads MiniCPM-o 4.5 by 3.32 and 3.19 points on StreamingBench and OVO-Bench, respectively. The corrected StreamingBench overall is $(79.30\times2500+48.70\times1000+44.50\times1000)/4500=64.77$.
+\endgroup

@@ -1,0 +1,6 @@
+foresight_preprint.pdf
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
